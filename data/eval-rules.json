@@ -1,0 +1,966 @@
+{
+ "engine": "rules",
+ "model": "built-in rules",
+ "runAt": "2026-12-13T08:23:17.862Z",
+ "datasetVersion": 1,
+ "labelledBy": "DRAFT labels written by Claude for the team to review. Change any label you disagree with, then set this field to the names of the people who reviewed them.",
+ "requests": 31,
+ "failed": 0,
+ "agreement": {
+  "correct": 331,
+  "total": 403
+ },
+ "needsQuestion": {
+  "correct": 349,
+  "total": 403,
+  "caught": 288,
+  "shouldAsk": 299,
+  "falseAlarms": 43
+ },
+ "perStatus": {
+  "confirmed": {
+   "precision": 0.8472222222222222,
+   "recall": 0.5865384615384616,
+   "labelled": 104
+  },
+  "unclear": {
+   "precision": 0.8666666666666667,
+   "recall": 0.34210526315789475,
+   "labelled": 38
+  },
+  "missing": {
+   "precision": 0.8132911392405063,
+   "recall": 0.9846743295019157,
+   "labelled": 261
+  }
+ },
+ "vague": {
+  "found": 28,
+  "total": 55
+ },
+ "quotes": {
+  "proposed": 113,
+  "verified": 113,
+  "rejected": 0,
+  "shownNotInRequest": 0
+ },
+ "hinglish": {
+  "correct": 43,
+  "total": 52
+ },
+ "results": [
+  {
+   "id": "web-01",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "content_provider",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 8,
+    "verified": 8,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "web-02",
+   "language": "en",
+   "ok": true,
+   "mismatches": [],
+   "vagueFound": [
+    "modern",
+    "look professional",
+    "soon"
+   ],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 4,
+    "verified": 4,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "web-03",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "approval",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "premium",
+    "clean"
+   ],
+   "vagueMissed": [
+    "flexible"
+   ],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "web-04",
+   "language": "en",
+   "ok": true,
+   "mismatches": [],
+   "vagueFound": [],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 7,
+    "verified": 7,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "web-05",
+   "language": "en",
+   "ok": true,
+   "mismatches": [],
+   "vagueFound": [
+    "simple",
+    "elegant",
+    "ASAP"
+   ],
+   "vagueMissed": [
+    "lots of"
+   ],
+   "quotes": {
+    "proposed": 4,
+    "verified": 4,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "web-06",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "quantity",
+     "expected": "unclear",
+     "got": "confirmed"
+    },
+    {
+     "key": "features",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "content_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "approval",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "handover",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [
+    "about 10"
+   ],
+   "quotes": {
+    "proposed": 4,
+    "verified": 4,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "web-07",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "features",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "visual_style",
+     "expected": "unclear",
+     "got": "confirmed"
+    },
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "deadline",
+     "expected": "missing",
+     "got": "unclear"
+    }
+   ],
+   "vagueFound": [
+    "fast"
+   ],
+   "vagueMissed": [
+    "make it pop",
+    "mobile friendly"
+   ],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "web-08",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "content_provider",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [
+    "nothing fancy"
+   ],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "web-09",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "features",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "visual_style",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "deadline",
+     "expected": "unclear",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [
+    "achha sa",
+    "jaldi",
+    "next month"
+   ],
+   "quotes": {
+    "proposed": 1,
+    "verified": 1,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "shop-01",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "hosting",
+     "expected": "unclear",
+     "got": "confirmed"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 8,
+    "verified": 8,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "shop-02",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "deliverable",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "quantity",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "visual_style",
+     "expected": "unclear",
+     "got": "confirmed"
+    },
+    {
+     "key": "content_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "luxurious"
+   ],
+   "vagueMissed": [
+    "something like",
+    "around 50"
+   ],
+   "quotes": {
+    "proposed": 2,
+    "verified": 2,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "shop-03",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "features",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "visual_style",
+     "expected": "missing",
+     "got": "unclear"
+    },
+    {
+     "key": "deadline",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "approval",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "all the features",
+    "modern"
+   ],
+   "vagueMissed": [
+    "before Diwali"
+   ],
+   "quotes": {
+    "proposed": 4,
+    "verified": 4,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "shop-04",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "content_provider",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 6,
+    "verified": 6,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "shop-05",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "quantity",
+     "expected": "unclear",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "premium"
+   ],
+   "vagueMissed": [
+    "bahut saare"
+   ],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "shop-06",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "quantity",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "features",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "platform",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 2,
+    "verified": 2,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "shop-07",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "features",
+     "expected": "unclear",
+     "got": "confirmed"
+    },
+    {
+     "key": "visual_style",
+     "expected": "missing",
+     "got": "confirmed"
+    }
+   ],
+   "vagueFound": [
+    "everything",
+    "Asap"
+   ],
+   "vagueMissed": [
+    "like Amazon"
+   ],
+   "quotes": {
+    "proposed": 6,
+    "verified": 6,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "shop-08",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "deliverable",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "quantity",
+     "expected": "unclear",
+     "got": "confirmed"
+    },
+    {
+     "key": "visual_style",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "content_provider",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "handover",
+     "expected": "unclear",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "simple"
+   ],
+   "vagueMissed": [
+    "maybe 15 to 20",
+    "easy"
+   ],
+   "quotes": {
+    "proposed": 2,
+    "verified": 2,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "app-01",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "deadline",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "approval",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 5,
+    "verified": 5,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "app-02",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "features",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "visual_style",
+     "expected": "missing",
+     "got": "confirmed"
+    }
+   ],
+   "vagueFound": [
+    "user friendly",
+    "scalable"
+   ],
+   "vagueMissed": [
+    "like Uber"
+   ],
+   "quotes": {
+    "proposed": 4,
+    "verified": 4,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "app-03",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "quantity",
+     "expected": "unclear",
+     "got": "confirmed"
+    },
+    {
+     "key": "features",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "platform",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [
+    "about 6"
+   ],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "app-04",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "features",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "visual_style",
+     "expected": "unclear",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "simple",
+    "quick"
+   ],
+   "vagueMissed": [
+    "nice"
+   ],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "app-05",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "visual_style",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "deadline",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "minimal"
+   ],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 5,
+    "verified": 5,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "app-06",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "features",
+     "expected": "unclear",
+     "got": "confirmed"
+    },
+    {
+     "key": "approval",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "handover",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "hosting",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [
+    "same features"
+   ],
+   "quotes": {
+    "proposed": 2,
+    "verified": 2,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "logo-01",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "platform",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "hosting",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 4,
+    "verified": 4,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "logo-02",
+   "language": "en",
+   "ok": true,
+   "mismatches": [],
+   "vagueFound": [
+    "premium",
+    "clean",
+    "modern"
+   ],
+   "vagueMissed": [
+    "stands out"
+   ],
+   "quotes": {
+    "proposed": 4,
+    "verified": 4,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "logo-03",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "visual_style",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "approval",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "logo-04",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "visual_style",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "unlimited revisions"
+   ],
+   "vagueMissed": [
+    "more current"
+   ],
+   "quotes": {
+    "proposed": 2,
+    "verified": 2,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "logo-05",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "visual_style",
+     "expected": "unclear",
+     "got": "confirmed"
+    },
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "deadline",
+     "expected": "unclear",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "professional sa"
+   ],
+   "vagueMissed": [
+    "jaldi"
+   ],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "logo-06",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "features",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "approval",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "luxurious"
+   ],
+   "vagueMissed": [
+    "feminine"
+   ],
+   "quotes": {
+    "proposed": 2,
+    "verified": 2,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "other-01",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "quantity",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "content_provider",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "platform",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 2,
+    "verified": 2,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "other-02",
+   "language": "en",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "deliverable",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "quantity",
+     "expected": "unclear",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "quickly"
+   ],
+   "vagueMissed": [
+    "some",
+    "maybe",
+    "whatever works best"
+   ],
+   "quotes": {
+    "proposed": 1,
+    "verified": 1,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  }
+ ]
+}
