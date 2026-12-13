@@ -1,0 +1,513 @@
+{
+ "version": 1,
+ "labelledBy": "DRAFT labels written by Claude for the team to review. Change any label you disagree with, then set this field to the names of the people who reviewed them.",
+ "guide": {
+  "statuses": "confirmed = stated concretely in the request; unclear = mentioned but too vague to act on; missing = not mentioned. Any checklist key not listed under labels is missing.",
+  "content_provider": "who supplies text and images",
+  "content_assets": "confirmed only when the client says the content already exists or is ready",
+  "brand_assets": "existing logo, colours or fonts; for logo projects, the brand name and industry",
+  "platform": "platform, integrations or (for logos) file formats",
+  "hosting": "hosting and domain, app store accounts, or (for logos) where it will be used",
+  "vague": "phrases a freelancer would need to ask about"
+ },
+ "requests": [
+  {
+   "id": "web-01",
+   "projectType": "website",
+   "language": "en",
+   "text": "Hi, I run a small dental clinic in Pune. I need a website with 5 pages: Home, About, Services, Gallery and Contact. It must have online appointment booking and a WhatsApp chat button. I'll send you all the text and photos. We already have a logo. Please have it live by 15 January 2027. I already own the domain and hosting with Hostinger.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "confirmed",
+    "features": "confirmed",
+    "content_provider": "confirmed",
+    "brand_assets": "confirmed",
+    "deadline": "confirmed",
+    "hosting": "confirmed"
+   },
+   "vague": []
+  },
+  {
+   "id": "web-02",
+   "projectType": "website",
+   "language": "en",
+   "text": "I need a modern website for my business. Make it look professional and launch it soon.",
+   "labels": {
+    "deliverable": "confirmed",
+    "visual_style": "unclear",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "modern",
+    "look professional",
+    "soon"
+   ]
+  },
+  {
+   "id": "web-03",
+   "projectType": "website",
+   "language": "en",
+   "text": "Looking for someone to redo our law firm's website. It should feel premium and trustworthy, something clean. Our partners will decide on the final design. Budget is flexible.",
+   "labels": {
+    "deliverable": "confirmed",
+    "visual_style": "unclear",
+    "approval": "confirmed"
+   },
+   "vague": [
+    "premium",
+    "clean",
+    "flexible"
+   ]
+  },
+  {
+   "id": "web-04",
+   "projectType": "website",
+   "language": "en",
+   "text": "We need a landing page for our new yoga app launch on 1 March 2027. One page with a hero section, three feature blocks, pricing and an email signup form connected to Mailchimp. Please build it in Webflow. You write the copy, we'll provide the screenshots. Two rounds of revisions.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "confirmed",
+    "features": "confirmed",
+    "deadline": "confirmed",
+    "platform": "confirmed",
+    "content_provider": "confirmed",
+    "revisions": "confirmed"
+   },
+   "vague": []
+  },
+  {
+   "id": "web-05",
+   "projectType": "website",
+   "language": "en",
+   "text": "Can you make a portfolio site for me? I'm a wedding photographer. I want it simple and elegant, with lots of photos. Need it ASAP because wedding season is starting.",
+   "labels": {
+    "deliverable": "confirmed",
+    "visual_style": "unclear",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "simple",
+    "elegant",
+    "lots of",
+    "ASAP"
+   ]
+  },
+  {
+   "id": "web-06",
+   "projectType": "website",
+   "language": "en",
+   "text": "Our school needs a website with about 10 pages, a news section and an events calendar. The principal will approve everything. We have all the photos and text ready. We would like it on WordPress so our staff can update it themselves after you hand it over.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "unclear",
+    "features": "confirmed",
+    "approval": "confirmed",
+    "content_assets": "confirmed",
+    "platform": "confirmed",
+    "handover": "confirmed"
+   },
+   "vague": [
+    "about 10"
+   ]
+  },
+  {
+   "id": "web-07",
+   "projectType": "website",
+   "language": "en",
+   "text": "Restaurant website please. Menu, location, reservations. Make it pop! Our brand colours are red and gold and I'll share the logo file. Should be fast and mobile friendly.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "confirmed",
+    "visual_style": "unclear",
+    "brand_assets": "confirmed"
+   },
+   "vague": [
+    "make it pop",
+    "fast",
+    "mobile friendly"
+   ]
+  },
+  {
+   "id": "web-08",
+   "projectType": "website",
+   "language": "en",
+   "text": "I need a blog website for my travel writing. Nothing fancy. I want to post articles and photos myself. I don't have a domain yet, can you help with that?",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "confirmed",
+    "content_provider": "confirmed",
+    "hosting": "unclear"
+   },
+   "vague": [
+    "nothing fancy"
+   ]
+  },
+  {
+   "id": "web-09",
+   "projectType": "website",
+   "language": "hinglish",
+   "text": "Mujhe apne coaching institute ke liye ek website chahiye. Courses, faculty aur admission form hona chahiye. Design achha sa hona chahiye aur jaldi chahiye, next month tak.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "confirmed",
+    "visual_style": "unclear",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "achha sa",
+    "jaldi",
+    "next month"
+   ]
+  },
+  {
+   "id": "shop-01",
+   "projectType": "ecommerce",
+   "language": "en",
+   "text": "We need an online store for our bakery with 20 products, a cart and online payments through Razorpay. Built on Shopify, ready by 15 March 2027. I will provide the product photos and descriptions. We already have a domain.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "confirmed",
+    "features": "confirmed",
+    "platform": "confirmed",
+    "deadline": "confirmed",
+    "content_provider": "confirmed",
+    "hosting": "unclear"
+   },
+   "vague": []
+  },
+  {
+   "id": "shop-02",
+   "projectType": "ecommerce",
+   "language": "en",
+   "text": "I want to sell my handmade jewellery online. Something like Etsy but my own. Should look luxurious. I have around 50 pieces, photos are ready.",
+   "labels": {
+    "deliverable": "confirmed",
+    "visual_style": "unclear",
+    "quantity": "unclear",
+    "content_assets": "confirmed"
+   },
+   "vague": [
+    "something like",
+    "luxurious",
+    "around 50"
+   ]
+  },
+  {
+   "id": "shop-03",
+   "projectType": "ecommerce",
+   "language": "en",
+   "text": "Need an ecommerce site for our clothing brand. All the features a modern store needs. Launch before Diwali. My brother will check everything before it goes live.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "unclear",
+    "deadline": "unclear",
+    "approval": "confirmed"
+   },
+   "vague": [
+    "all the features",
+    "modern",
+    "before Diwali"
+   ]
+  },
+  {
+   "id": "shop-04",
+   "projectType": "ecommerce",
+   "language": "en",
+   "text": "Please set up a WooCommerce store for our organic spices. 35 products in 4 categories, Cash on Delivery and UPI payments, shipping only in India. Our team will add the products ourselves after you set up 5 sample products. Deadline 10 February 2027. We have a logo and brand guidelines.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "confirmed",
+    "features": "confirmed",
+    "platform": "confirmed",
+    "content_provider": "confirmed",
+    "deadline": "confirmed",
+    "brand_assets": "confirmed"
+   },
+   "vague": []
+  },
+  {
+   "id": "shop-05",
+   "projectType": "ecommerce",
+   "language": "hinglish",
+   "text": "Hamare electronics shop ke liye online store banana hai. Bahut saare products hain, payment online bhi aur COD bhi. Look premium hona chahiye.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "unclear",
+    "features": "confirmed",
+    "visual_style": "unclear"
+   },
+   "vague": [
+    "bahut saare",
+    "premium"
+   ]
+  },
+  {
+   "id": "shop-06",
+   "projectType": "ecommerce",
+   "language": "en",
+   "text": "I need a small shop on my website to sell 3 online courses. Customers pay by card and get instant access. Use Stripe. Can we finish in 3 weeks?",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "confirmed",
+    "features": "confirmed",
+    "platform": "confirmed",
+    "deadline": "confirmed"
+   },
+   "vague": []
+  },
+  {
+   "id": "shop-07",
+   "projectType": "ecommerce",
+   "language": "en",
+   "text": "Build me an online store like Amazon but for books. Users, reviews, wishlist, recommendations, everything. Asap.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "unclear",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "like Amazon",
+    "everything",
+    "Asap"
+   ]
+  },
+  {
+   "id": "shop-08",
+   "projectType": "ecommerce",
+   "language": "en",
+   "text": "We sell plants. Want a simple store with maybe 15 to 20 products. We'll write the descriptions. Please keep it easy for us to manage later.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "unclear",
+    "content_provider": "confirmed",
+    "handover": "unclear",
+    "visual_style": "unclear"
+   },
+   "vague": [
+    "simple",
+    "maybe 15 to 20",
+    "easy"
+   ]
+  },
+  {
+   "id": "app-01",
+   "projectType": "mobile_app",
+   "language": "en",
+   "text": "We need a mobile app for our gym with class booking, membership payments and push notifications. Both iOS and Android. Our gym manager will approve the designs. We want it in the stores by June 2027.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "confirmed",
+    "platform": "confirmed",
+    "approval": "confirmed",
+    "deadline": "confirmed"
+   },
+   "vague": []
+  },
+  {
+   "id": "app-02",
+   "projectType": "mobile_app",
+   "language": "en",
+   "text": "I have an idea for an app like Uber but for dog walkers. Can you build it? Should be user friendly and scalable.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "unclear"
+   },
+   "vague": [
+    "like Uber",
+    "user friendly",
+    "scalable"
+   ]
+  },
+  {
+   "id": "app-03",
+   "projectType": "mobile_app",
+   "language": "en",
+   "text": "Build an Android app for our delivery drivers to see their route, mark orders delivered and upload a photo as proof. About 6 screens. It must work with our existing order system's API. Deadline 31 January 2027.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "confirmed",
+    "platform": "confirmed",
+    "quantity": "unclear",
+    "deadline": "confirmed"
+   },
+   "vague": [
+    "about 6"
+   ]
+  },
+  {
+   "id": "app-04",
+   "projectType": "mobile_app",
+   "language": "en",
+   "text": "Need a simple app for my restaurant customers to order food. Nice design. Quick delivery of the project please.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "unclear",
+    "visual_style": "unclear",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "simple",
+    "nice",
+    "quick"
+   ]
+  },
+  {
+   "id": "app-05",
+   "projectType": "mobile_app",
+   "language": "hinglish",
+   "text": "Mujhe ek expense tracker app chahiye, iOS aur Android dono pe. Login, monthly reports aur charts chahiye. Design minimal rakhna. 2 mahine mein ho jana chahiye.",
+   "labels": {
+    "deliverable": "confirmed",
+    "platform": "confirmed",
+    "features": "confirmed",
+    "visual_style": "unclear",
+    "deadline": "confirmed"
+   },
+   "vague": [
+    "minimal"
+   ]
+  },
+  {
+   "id": "app-06",
+   "projectType": "mobile_app",
+   "language": "en",
+   "text": "We want to turn our website into an app. Same features as the website. Our CTO will review the code and we will own the source code and store accounts.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "unclear",
+    "approval": "confirmed",
+    "handover": "confirmed",
+    "hosting": "confirmed"
+   },
+   "vague": [
+    "same features"
+   ]
+  },
+  {
+   "id": "logo-01",
+   "projectType": "logo_branding",
+   "language": "en",
+   "text": "I need a logo for my coffee shop called Brew Haven. Three concepts and two rounds of revisions. I need SVG, PNG and PDF files and full ownership of the source files. It will be used on cups, signage and Instagram.",
+   "labels": {
+    "deliverable": "confirmed",
+    "brand_assets": "confirmed",
+    "quantity": "confirmed",
+    "revisions": "confirmed",
+    "platform": "confirmed",
+    "handover": "confirmed",
+    "hosting": "confirmed"
+   },
+   "vague": []
+  },
+  {
+   "id": "logo-02",
+   "projectType": "logo_branding",
+   "language": "en",
+   "text": "I need a premium, clean logo for my startup. Something modern that stands out.",
+   "labels": {
+    "deliverable": "confirmed",
+    "visual_style": "unclear"
+   },
+   "vague": [
+    "premium",
+    "clean",
+    "modern",
+    "stands out"
+   ]
+  },
+  {
+   "id": "logo-03",
+   "projectType": "logo_branding",
+   "language": "en",
+   "text": "Logo for our NGO, Green Roots, which plants trees in rural Maharashtra. We like earthy colours and simple line art, similar to the Patagonia logo. Our board will choose the final one. Needed by 20 December 2026.",
+   "labels": {
+    "deliverable": "confirmed",
+    "brand_assets": "confirmed",
+    "visual_style": "confirmed",
+    "approval": "confirmed",
+    "deadline": "confirmed"
+   },
+   "vague": []
+  },
+  {
+   "id": "logo-04",
+   "projectType": "logo_branding",
+   "language": "en",
+   "text": "Can you refresh our old logo? Keep the feel but make it more current. Unlimited revisions please.",
+   "labels": {
+    "deliverable": "confirmed",
+    "visual_style": "unclear",
+    "revisions": "unclear",
+    "brand_assets": "confirmed"
+   },
+   "vague": [
+    "more current",
+    "unlimited revisions"
+   ]
+  },
+  {
+   "id": "logo-05",
+   "projectType": "logo_branding",
+   "language": "hinglish",
+   "text": "Hamari tuition classes ke liye logo chahiye, naam hai 'Shiksha Point'. Kuch professional sa banao, colours blue rakhna. Jaldi chahiye.",
+   "labels": {
+    "deliverable": "confirmed",
+    "brand_assets": "confirmed",
+    "visual_style": "unclear",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "professional sa",
+    "jaldi"
+   ]
+  },
+  {
+   "id": "logo-06",
+   "projectType": "logo_branding",
+   "language": "en",
+   "text": "I need a full brand kit for my skincare brand: logo, colour palette, fonts and social media templates. Make it feminine and luxurious. I'll approve it myself.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "confirmed",
+    "visual_style": "unclear",
+    "approval": "confirmed"
+   },
+   "vague": [
+    "feminine",
+    "luxurious"
+   ]
+  },
+  {
+   "id": "other-01",
+   "projectType": "other",
+   "language": "en",
+   "text": "Need someone to design 10 Instagram posts for our cafe's anniversary week, 1080x1080, with our logo. Captions will be provided by us. Due 5 January 2027.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "confirmed",
+    "brand_assets": "confirmed",
+    "content_provider": "confirmed",
+    "deadline": "confirmed",
+    "platform": "confirmed"
+   },
+   "vague": []
+  },
+  {
+   "id": "other-02",
+   "projectType": "other",
+   "language": "en",
+   "text": "Help me with some marketing material for my business. Brochures, maybe a video, whatever works best. Should be done quickly.",
+   "labels": {
+    "deliverable": "unclear",
+    "quantity": "unclear",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "some",
+    "maybe",
+    "whatever works best",
+    "quickly"
+   ]
+  }
+ ]
+}
