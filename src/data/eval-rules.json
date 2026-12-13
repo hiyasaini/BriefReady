@@ -1,42 +1,42 @@
 {
  "engine": "rules",
  "model": "built-in rules",
- "runAt": "2026-12-13T08:23:17.862Z",
+ "runAt": "2026-12-13T15:06:50.777Z",
  "datasetVersion": 1,
- "labelledBy": "DRAFT labels written by Claude for the team to review. Change any label you disagree with, then set this field to the names of the people who reviewed them.",
+ "labelledBy": "Reviewed by LOVEYANSH SINGH AND HIYA SAINI (all 31 requests checked)",
  "requests": 31,
  "failed": 0,
  "agreement": {
-  "correct": 331,
+  "correct": 327,
   "total": 403
  },
  "needsQuestion": {
-  "correct": 349,
+  "correct": 345,
   "total": 403,
-  "caught": 288,
-  "shouldAsk": 299,
-  "falseAlarms": 43
+  "caught": 287,
+  "shouldAsk": 301,
+  "falseAlarms": 44
  },
  "perStatus": {
   "confirmed": {
-   "precision": 0.8472222222222222,
-   "recall": 0.5865384615384616,
-   "labelled": 104
+   "precision": 0.8055555555555556,
+   "recall": 0.5686274509803921,
+   "labelled": 102
   },
   "unclear": {
    "precision": 0.8666666666666667,
-   "recall": 0.34210526315789475,
-   "labelled": 38
+   "recall": 0.325,
+   "labelled": 40
   },
   "missing": {
-   "precision": 0.8132911392405063,
-   "recall": 0.9846743295019157,
+   "precision": 0.810126582278481,
+   "recall": 0.9808429118773946,
    "labelled": 261
   }
  },
  "vague": {
   "found": 28,
-  "total": 55
+  "total": 56
  },
  "quotes": {
   "proposed": 113,
@@ -55,18 +55,40 @@
    "ok": true,
    "mismatches": [
     {
+     "key": "features",
+     "expected": "missing",
+     "got": "confirmed"
+    },
+    {
      "key": "brand_assets",
      "expected": "confirmed",
      "got": "missing"
     },
     {
+     "key": "deadline",
+     "expected": "unclear",
+     "got": "confirmed"
+    },
+    {
      "key": "content_provider",
      "expected": "confirmed",
      "got": "missing"
+    },
+    {
+     "key": "handover",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "hosting",
+     "expected": "unclear",
+     "got": "confirmed"
     }
    ],
    "vagueFound": [],
-   "vagueMissed": [],
+   "vagueMissed": [
+    "MESSAGE I UNCLEAR"
+   ],
    "quotes": {
     "proposed": 8,
     "verified": 8,
