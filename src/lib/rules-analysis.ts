@@ -123,9 +123,20 @@ export function ruleBasedAnalysis(text: string, projectType: ProjectType): Model
 
   // vague words become unclear findings, with the rule's own reason and question
   for (const v of detectVagueTerms(text)) {
-    if (taken.some(([a, b]) => v.start < b && v.end > a)) continue;
+    const key = v.key ?? VAGUE_KEY[v.dimension] ?? null;
+    const clash = taken.findIndex(([a, b]) => v.start < b && v.end > a);
+    if (clash >= 0) {
+      // "lagbhag 200" qualifies "200 products": an approximate or vague word about the same decision wins
+      if (!key || hits[clash]?.key !== key) continue;
+      const [a, b] = taken[clash];
+      const start = Math.min(a, v.start), end = Math.max(b, v.end);
+      const quote = text.slice(start, end);
+      taken[clash] = [start, end];
+      hits[clash] = { title: cap(v.phrase.length > 40 ? v.phrase.slice(0, 40) : v.phrase), dimension: v.dimension, key, quote, status: "unclear", why: v.reason, question: v.suggestion };
+      continue;
+    }
     taken.push([v.start, v.end]);
-    hits.push({ title: cap(v.phrase.length > 40 ? v.phrase.slice(0, 40) : v.phrase), dimension: v.dimension, key: VAGUE_KEY[v.dimension] ?? null, quote: v.phrase, status: "unclear", why: v.reason, question: v.suggestion });
+    hits.push({ title: cap(v.phrase.length > 40 ? v.phrase.slice(0, 40) : v.phrase), dimension: v.dimension, key: v.key ?? VAGUE_KEY[v.dimension] ?? null, quote: v.phrase, status: "unclear", why: v.reason, question: v.suggestion });
   }
 
   const findings: ModelFinding[] = hits.slice(0, 36).map((h) => ({
@@ -144,7 +155,7 @@ export function ruleBasedAnalysis(text: string, projectType: ProjectType): Model
   const unclear = findings.length - confirmed;
   const noun = { website: "website", ecommerce: "online store", mobile_app: "app", logo_branding: "logo or branding", other: "project" }[projectType];
   return {
-    summary: `Rule-based draft for a ${noun} request: ${confirmed} item(s) stated clearly and ${unclear} vague item(s) found by BriefReady's built-in rules. Gemini was unavailable, so meaning was not interpreted. Re-run with AI for a full analysis.`,
+    summary: `Rule-based draft for a ${noun} request: ${confirmed} ${confirmed === 1 ? "item" : "items"} stated clearly and ${unclear} vague ${unclear === 1 ? "item" : "items"} found by BriefReady's built-in rules. Gemini was unavailable, so meaning was not interpreted. Re-run with AI for a full analysis.`,
     // the schema needs at least one finding; the checklist step adds every missing decision anyway
     findings: findings.length
       ? findings

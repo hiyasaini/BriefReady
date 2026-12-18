@@ -1,6 +1,6 @@
 {
  "version": 1,
- "labelledBy": "Reviewed by LOVEYANSH SINGH AND HIYA SAINI (all 31 requests checked)",
+ "labelledBy": "Reviewed by LOVEYANSH SINGH AND HIYA SAINI (requests 1–31). DRAFT: hin-01 to hin-10, added in Round 3, still to be reviewed",
  "guide": {
   "statuses": "confirmed = stated concretely in the request; unclear = mentioned but too vague to act on; missing = not mentioned. Any checklist key not listed under labels is missing.",
   "content_provider": "who supplies text and images",
@@ -509,6 +509,181 @@
     "maybe",
     "whatever works best",
     "quickly"
+   ]
+  },
+  {
+   "id": "hin-01",
+   "projectType": "website",
+   "language": "hinglish",
+   "text": "Hamare restaurant 'Spice Route' ke liye website banani hai. Menu, gallery aur contact page chahiye. Design thoda modern rakhna, aap dekh lo kaunse colours ache lagenge. Photos hum bhej denge. Jaldi se live karna hai.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "confirmed",
+    "visual_style": "unclear",
+    "content_provider": "confirmed",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "thoda modern",
+    "aap dekh lo",
+    "Jaldi se"
+   ]
+  },
+  {
+   "id": "hin-02",
+   "projectType": "ecommerce",
+   "language": "hinglish",
+   "text": "Saree ki online dukaan kholni hai. Lagbhag 200 products honge, UPI aur card payment chahiye. Website sasti honi chahiye aur achhi dikhni chahiye. Shopify pe banana hai. Diwali se pehle launch karna hai.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "unclear",
+    "features": "confirmed",
+    "visual_style": "unclear",
+    "platform": "confirmed",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "Lagbhag 200",
+    "sasti",
+    "achhi dikhni",
+    "Diwali se pehle"
+   ]
+  },
+  {
+   "id": "hin-03",
+   "projectType": "mobile_app",
+   "language": "hinglish",
+   "text": "Hume ek gym ke liye app chahiye jisme members apna plan aur attendance dekh sake. Android pe chahiye pehle. Sab features daal do jo gym app mein hote hain. Design mast sa hona chahiye.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "unclear",
+    "platform": "confirmed",
+    "visual_style": "unclear"
+   },
+   "vague": [
+    "Sab features",
+    "mast sa"
+   ]
+  },
+  {
+   "id": "hin-04",
+   "projectType": "logo_branding",
+   "language": "hinglish",
+   "text": "Meri bakery 'Mithas' ke liye logo aur visiting card design karna hai. Kuch simple sa aur cute sa chahiye, pink colour use karna. 3 options dikhana. Final files PNG aur PDF mein chahiye.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "confirmed",
+    "brand_assets": "confirmed",
+    "visual_style": "unclear",
+    "platform": "confirmed"
+   },
+   "vague": [
+    "simple sa",
+    "cute sa"
+   ]
+  },
+  {
+   "id": "hin-05",
+   "projectType": "website",
+   "language": "hinglish",
+   "text": "हमें अपने clinic के लिए website चाहिए। Doctor profile, timing और online appointment का option हो। Website अच्छा सा और professional होना चाहिए। Content हम लिख के देंगे। जल्दी बनवाना है।",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "confirmed",
+    "visual_style": "unclear",
+    "content_provider": "confirmed",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "अच्छा सा",
+    "professional",
+    "जल्दी"
+   ]
+  },
+  {
+   "id": "hin-06",
+   "projectType": "other",
+   "language": "hinglish",
+   "text": "Mere YouTube channel ke liye 10 videos edit karne hain, har video 8-10 minute ki. Editing achhe se karni hai, thoda trending style mein. Raw footage Google Drive pe de dunga. Har hafte 2 videos chahiye.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "confirmed",
+    "visual_style": "unclear",
+    "content_provider": "confirmed",
+    "content_assets": "confirmed",
+    "deadline": "confirmed"
+   },
+   "vague": [
+    "achhe se",
+    "trending style"
+   ]
+  },
+  {
+   "id": "hin-07",
+   "projectType": "ecommerce",
+   "language": "hinglish",
+   "text": "Ek simple sa online store chahiye mere handmade candles ke liye. Kuch products hi hain abhi. Payment ka aap decide kar lo jo best ho. Budget kam hai toh zyada kharcha mat karna.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "unclear",
+    "features": "unclear",
+    "visual_style": "unclear"
+   },
+   "vague": [
+    "simple sa",
+    "Kuch products",
+    "aap decide kar lo",
+    "Budget kam hai"
+   ]
+  },
+  {
+   "id": "hin-08",
+   "projectType": "mobile_app",
+   "language": "hinglish",
+   "text": "Food delivery jaisa app banana hai apne sheher ke restaurants ke liye, Zomato type. Customer, restaurant aur delivery boy teeno ke liye. Kitne time mein ban jayega? Hume 1 lakh tak ka budget hai.",
+   "labels": {
+    "deliverable": "confirmed",
+    "features": "unclear"
+   },
+   "vague": [
+    "Zomato type"
+   ]
+  },
+  {
+   "id": "hin-09",
+   "projectType": "website",
+   "language": "hinglish",
+   "text": "Apni CA firm ki website banwani hai, 5-6 pages. Services, team, blog aur contact. Logo pehle se hai. Design aap apne hisaab se kar lo, bas corporate look aana chahiye. 15 January tak chahiye.",
+   "labels": {
+    "deliverable": "confirmed",
+    "quantity": "unclear",
+    "features": "confirmed",
+    "brand_assets": "confirmed",
+    "visual_style": "unclear",
+    "deadline": "confirmed"
+   },
+   "vague": [
+    "5-6 pages",
+    "apne hisaab se",
+    "corporate look"
+   ]
+  },
+  {
+   "id": "hin-10",
+   "projectType": "logo_branding",
+   "language": "hinglish",
+   "text": "Hamari startup ke liye branding chahiye: logo, colours aur fonts. Naam 'PaisaPal' hai, fintech hai. Kuch unique aur yaad rehne wala chahiye. Changes 2-3 baar karwa sakte hain na? Ek hafte mein ho jayega?",
+   "labels": {
+    "deliverable": "confirmed",
+    "brand_assets": "confirmed",
+    "visual_style": "unclear",
+    "revisions": "unclear",
+    "deadline": "unclear"
+   },
+   "vague": [
+    "unique aur yaad rehne wala",
+    "2-3 baar",
+    "Ek hafte mein"
    ]
   }
  ]

@@ -1,52 +1,55 @@
 {
  "engine": "rules",
  "model": "built-in rules",
- "runAt": "2026-12-13T15:06:50.777Z",
+ "runAt": "2026-12-16T16:22:41.146Z",
  "datasetVersion": 1,
- "labelledBy": "Reviewed by LOVEYANSH SINGH AND HIYA SAINI (all 31 requests checked)",
- "requests": 31,
+ "labelledBy": "Reviewed by LOVEYANSH SINGH AND HIYA SAINI (requests 1–31). DRAFT: hin-01 to hin-10, added in Round 3, still to be reviewed",
+ "requests": 41,
  "failed": 0,
  "agreement": {
-  "correct": 327,
-  "total": 403
+  "correct": 449,
+  "total": 533
  },
  "needsQuestion": {
-  "correct": 345,
-  "total": 403,
-  "caught": 287,
-  "shouldAsk": 301,
-  "falseAlarms": 44
+  "correct": 464,
+  "total": 533,
+  "caught": 390,
+  "shouldAsk": 403,
+  "falseAlarms": 56
  },
  "perStatus": {
   "confirmed": {
-   "precision": 0.8055555555555556,
-   "recall": 0.5686274509803921,
-   "labelled": 102
+   "precision": 0.8505747126436781,
+   "recall": 0.5692307692307692,
+   "labelled": 130
   },
   "unclear": {
-   "precision": 0.8666666666666667,
-   "recall": 0.325,
-   "labelled": 40
+   "precision": 0.9487179487179487,
+   "recall": 0.6166666666666667,
+   "labelled": 60
   },
   "missing": {
-   "precision": 0.810126582278481,
-   "recall": 0.9808429118773946,
-   "labelled": 261
+   "precision": 0.8304668304668305,
+   "recall": 0.9854227405247813,
+   "labelled": 343
   }
  },
  "vague": {
-  "found": 28,
-  "total": 56
+  "found": 62,
+  "total": 83
  },
  "quotes": {
-  "proposed": 113,
-  "verified": 113,
+  "proposed": 164,
+  "verified": 164,
   "rejected": 0,
   "shownNotInRequest": 0
  },
  "hinglish": {
-  "correct": 43,
-  "total": 52
+  "correct": 162,
+  "total": 182,
+  "requests": 14,
+  "vagueFound": 33,
+  "vagueTotal": 35
  },
  "results": [
   {
@@ -179,11 +182,6 @@
    "ok": true,
    "mismatches": [
     {
-     "key": "quantity",
-     "expected": "unclear",
-     "got": "confirmed"
-    },
-    {
      "key": "features",
      "expected": "confirmed",
      "got": "missing"
@@ -204,10 +202,10 @@
      "got": "missing"
     }
    ],
-   "vagueFound": [],
-   "vagueMissed": [
+   "vagueFound": [
     "about 10"
    ],
+   "vagueMissed": [],
    "quotes": {
     "proposed": 4,
     "verified": 4,
@@ -286,27 +284,17 @@
      "key": "features",
      "expected": "confirmed",
      "got": "missing"
-    },
-    {
-     "key": "visual_style",
-     "expected": "unclear",
-     "got": "missing"
-    },
-    {
-     "key": "deadline",
-     "expected": "unclear",
-     "got": "missing"
     }
    ],
-   "vagueFound": [],
-   "vagueMissed": [
+   "vagueFound": [
     "achha sa",
     "jaldi",
     "next month"
    ],
+   "vagueMissed": [],
    "quotes": {
-    "proposed": 1,
-    "verified": 1,
+    "proposed": 4,
+    "verified": 4,
     "rejected": 0,
     "shownNotInRequest": 0
    }
@@ -342,11 +330,6 @@
      "got": "missing"
     },
     {
-     "key": "quantity",
-     "expected": "unclear",
-     "got": "missing"
-    },
-    {
      "key": "visual_style",
      "expected": "unclear",
      "got": "confirmed"
@@ -358,15 +341,15 @@
     }
    ],
    "vagueFound": [
-    "luxurious"
-   ],
-   "vagueMissed": [
-    "something like",
+    "luxurious",
     "around 50"
    ],
+   "vagueMissed": [
+    "something like"
+   ],
    "quotes": {
-    "proposed": 2,
-    "verified": 2,
+    "proposed": 3,
+    "verified": 3,
     "rejected": 0,
     "shownNotInRequest": 0
    }
@@ -440,22 +423,15 @@
    "id": "shop-05",
    "language": "hinglish",
    "ok": true,
-   "mismatches": [
-    {
-     "key": "quantity",
-     "expected": "unclear",
-     "got": "missing"
-    }
-   ],
+   "mismatches": [],
    "vagueFound": [
+    "bahut saare",
     "premium"
    ],
-   "vagueMissed": [
-    "bahut saare"
-   ],
+   "vagueMissed": [],
    "quotes": {
-    "proposed": 3,
-    "verified": 3,
+    "proposed": 4,
+    "verified": 4,
     "rejected": 0,
     "shownNotInRequest": 0
    }
@@ -552,15 +528,15 @@
     }
    ],
    "vagueFound": [
-    "simple"
+    "simple",
+    "maybe 15 to 20"
    ],
    "vagueMissed": [
-    "maybe 15 to 20",
     "easy"
    ],
    "quotes": {
-    "proposed": 2,
-    "verified": 2,
+    "proposed": 3,
+    "verified": 3,
     "rejected": 0,
     "shownNotInRequest": 0
    }
@@ -626,11 +602,6 @@
    "ok": true,
    "mismatches": [
     {
-     "key": "quantity",
-     "expected": "unclear",
-     "got": "confirmed"
-    },
-    {
      "key": "features",
      "expected": "confirmed",
      "got": "missing"
@@ -641,10 +612,10 @@
      "got": "missing"
     }
    ],
-   "vagueFound": [],
-   "vagueMissed": [
+   "vagueFound": [
     "about 6"
    ],
+   "vagueMissed": [],
    "quotes": {
     "proposed": 3,
     "verified": 3,
@@ -869,22 +840,16 @@
      "key": "brand_assets",
      "expected": "confirmed",
      "got": "missing"
-    },
-    {
-     "key": "deadline",
-     "expected": "unclear",
-     "got": "missing"
     }
    ],
    "vagueFound": [
-    "professional sa"
-   ],
-   "vagueMissed": [
+    "professional sa",
     "jaldi"
    ],
+   "vagueMissed": [],
    "quotes": {
-    "proposed": 3,
-    "verified": 3,
+    "proposed": 4,
+    "verified": 4,
     "rejected": 0,
     "shownNotInRequest": 0
    }
@@ -980,6 +945,267 @@
    "quotes": {
     "proposed": 1,
     "verified": 1,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "hin-01",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "content_provider",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "thoda modern",
+    "aap dekh lo",
+    "Jaldi se"
+   ],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 5,
+    "verified": 5,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "hin-02",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [],
+   "vagueFound": [
+    "Lagbhag 200",
+    "sasti",
+    "achhi dikhni",
+    "Diwali se pehle"
+   ],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 7,
+    "verified": 7,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "hin-03",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [],
+   "vagueFound": [
+    "Sab features",
+    "mast sa"
+   ],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 4,
+    "verified": 4,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "hin-04",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "quantity",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "platform",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "simple sa",
+    "cute sa"
+   ],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "hin-05",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "deadline",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "content_provider",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "अच्छा सा",
+    "professional",
+    "जल्दी"
+   ],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 4,
+    "verified": 4,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "hin-06",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "deliverable",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "quantity",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "deadline",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "content_provider",
+     "expected": "confirmed",
+     "got": "missing"
+    },
+    {
+     "key": "content_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "achhe se"
+   ],
+   "vagueMissed": [
+    "trending style"
+   ],
+   "quotes": {
+    "proposed": 2,
+    "verified": 2,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "hin-07",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "features",
+     "expected": "unclear",
+     "got": "confirmed"
+    }
+   ],
+   "vagueFound": [
+    "simple sa",
+    "Kuch products",
+    "aap decide kar lo",
+    "Budget kam hai"
+   ],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 7,
+    "verified": 7,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "hin-08",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [],
+   "vagueFound": [
+    "Zomato type"
+   ],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "hin-09",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "5-6 pages",
+    "apne hisaab se",
+    "corporate look"
+   ],
+   "vagueMissed": [],
+   "quotes": {
+    "proposed": 6,
+    "verified": 6,
+    "rejected": 0,
+    "shownNotInRequest": 0
+   }
+  },
+  {
+   "id": "hin-10",
+   "language": "hinglish",
+   "ok": true,
+   "mismatches": [
+    {
+     "key": "visual_style",
+     "expected": "unclear",
+     "got": "missing"
+    },
+    {
+     "key": "brand_assets",
+     "expected": "confirmed",
+     "got": "missing"
+    }
+   ],
+   "vagueFound": [
+    "2-3 baar",
+    "Ek hafte mein"
+   ],
+   "vagueMissed": [
+    "unique aur yaad rehne wala"
+   ],
+   "quotes": {
+    "proposed": 3,
+    "verified": 3,
     "rejected": 0,
     "shownNotInRequest": 0
    }

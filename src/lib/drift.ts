@@ -137,7 +137,7 @@ export function ruleBasedDrift(input: DriftRequest): ModelDrift {
   });
   const n = items.filter((i) => i.kind === "new" || i.kind === "change").length;
   return {
-    summary: `Rule-based check: ${n} point(s) may go beyond the agreed scope. Gemini was unavailable, so meaning was not interpreted. Check again with AI when it is back.`,
+    summary: `Rule-based check: ${n} ${n === 1 ? "point" : "points"} may go beyond the agreed scope. Gemini was unavailable, so meaning was not interpreted. Check again with AI when it is back.`,
     items,
   };
 }

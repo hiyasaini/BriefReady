@@ -73,7 +73,8 @@ export type EvalSummary = {
   perStatus: Record<Label, { precision: number | null; recall: number | null; labelled: number }>;
   vague: { found: number; total: number };
   quotes: { proposed: number; verified: number; rejected: number; shownNotInRequest: number };
-  hinglish: { correct: number; total: number };
+  /** decision agreement on Hinglish requests, and vague phrases caught in them (optional in older result files) */
+  hinglish: { correct: number; total: number; vagueFound?: number; vagueTotal?: number; requests?: number };
   results: RequestResult[];
 };
 
@@ -116,7 +117,13 @@ export function summarise(dataset: EvalDataset, results: RequestResult[], engine
     perStatus: Object.fromEntries((["confirmed", "unclear", "missing"] as Label[]).map((l) => [l, { precision: ratio(tp[l], predCount[l]), recall: ratio(tp[l], labelCount[l]), labelled: labelCount[l] }])) as EvalSummary["perStatus"],
     vague: { found: sum((r) => r.vagueFound.length), total: sum((r) => r.vagueFound.length + r.vagueMissed.length) },
     quotes: { proposed: sum((r) => r.quotes.proposed), verified: sum((r) => r.quotes.verified), rejected: sum((r) => r.quotes.rejected), shownNotInRequest: sum((r) => r.quotes.shownNotInRequest) },
-    hinglish: { correct: hiC, total: hiT },
+    hinglish: {
+      correct: hiC,
+      total: hiT,
+      requests: ok.filter((r) => byId.get(r.id)?.language === "hinglish").length,
+      vagueFound: sum((r) => (byId.get(r.id)?.language === "hinglish" ? r.vagueFound.length : 0)),
+      vagueTotal: sum((r) => (byId.get(r.id)?.language === "hinglish" ? r.vagueFound.length + r.vagueMissed.length : 0)),
+    },
     results,
   };
 }

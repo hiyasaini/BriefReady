@@ -63,7 +63,7 @@ export function generateBriefDoc(project: Project): Node {
 
   const content: Node[] = [
     h(1, `${project.name} — Project Brief`),
-    p(t("Status: ", B), t(unresolvedFindings.length ? `Draft. ${unresolvedFindings.length} item(s) still need the client's confirmation.` : "All tracked items are confirmed.")),
+    p(t("Status: ", B), t(unresolvedFindings.length ? `Draft. ${unresolvedFindings.length} ${unresolvedFindings.length === 1 ? "item" : "items"} still need the client's confirmation.` : "All tracked items are confirmed.")),
 
     h(2, "1. Project Overview"),
     p(t(a?.summary ?? "No analysis yet.")),

@@ -1,5 +1,8 @@
 "use client";
 import baseDataset from "@/data/eval-requests.json";
+import baseDrift from "@/data/eval-drift.json";
+import type { DriftDataset, DriftSummary } from "./eval-drift";
+import type { DriftKind } from "./schemas";
 import type { EvalDataset, EvalRequest, EvalSummary, Label } from "./eval";
 import { createLocalStore } from "./local-state";
 import type { ChecklistKey } from "./schemas";
@@ -14,10 +17,46 @@ type EvalState = {
   checked: Record<string, boolean>;
   reviewers: string;
   lastRun: EvalSummary | null;
+  /** Scope Drift labels: kind per labelled point, keyed "caseId#index" */
+  driftOverrides?: Record<string, { kind: DriftKind; scopeId: string | null }>;
+  driftChecked?: Record<string, boolean>;
+  lastDriftRun?: DriftSummary | null;
 };
 
 export const evalStore = createLocalStore<EvalState>("briefready.eval.v1", { overrides: {}, checked: {}, reviewers: "", lastRun: null });
 export const BASE = baseDataset as EvalDataset;
+export const BASE_DRIFT = baseDrift as DriftDataset;
+
+export function mergedDrift(s: EvalState): DriftDataset {
+  const o = s.driftOverrides ?? {};
+  const cases = BASE_DRIFT.cases.map((c) => ({ ...c, expected: c.expected.map((e, i) => (o[`${c.id}#${i}`] ? { ...e, ...o[`${c.id}#${i}`] } : e)) }));
+  const checked = BASE_DRIFT.cases.filter((c) => s.driftChecked?.[c.id]).length;
+  const labelledBy = s.reviewers.trim()
+    ? checked === BASE_DRIFT.cases.length
+      ? `Reviewed by ${s.reviewers.trim()} (all ${checked} follow-up messages checked)`
+      : `DRAFT: ${checked}/${BASE_DRIFT.cases.length} follow-up messages checked by ${s.reviewers.trim()}`
+    : BASE_DRIFT.labelledBy;
+  return { ...BASE_DRIFT, labelledBy, cases };
+}
+
+export function setDriftLabel(caseId: string, index: number, kind: DriftKind, scopeId: string | null) {
+  evalStore.set((s) => {
+    const o = { ...(s.driftOverrides ?? {}) };
+    const base = BASE_DRIFT.cases.find((c) => c.id === caseId)?.expected[index];
+    const sid = kind === "new" || kind === "unclear" ? null : scopeId;
+    if (base && base.kind === kind && (base.scopeId ?? null) === sid) delete o[`${caseId}#${index}`];
+    else o[`${caseId}#${index}`] = { kind, scopeId: sid };
+    return { ...s, driftOverrides: o };
+  });
+}
+
+export function setDriftChecked(caseId: string, v: boolean) {
+  evalStore.set((s) => ({ ...s, driftChecked: { ...(s.driftChecked ?? {}), [caseId]: v } }));
+}
+
+export function saveDriftRun(run: DriftSummary) {
+  evalStore.set((s) => ({ ...s, lastDriftRun: run }));
+}
 
 export function mergedDataset(s: EvalState): EvalDataset {
   const requests = BASE.requests.map((r) => (s.overrides[r.id] ? { ...r, ...s.overrides[r.id] } : r));

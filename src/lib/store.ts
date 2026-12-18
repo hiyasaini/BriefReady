@@ -10,7 +10,7 @@ import { uid } from "./uid";
 /**
  * PROJECT STORE
  * -------------
- * Local demo mode: projects are saved in this browser's localStorage only.
+ * Local development (localhost, no accounts): projects are saved in this browser's localStorage only.
  * With accounts on: the same store is scoped to the signed-in user (its own local cache key)
  * and mirrored to the cloud database by lib/cloud/sync.ts. The local cache means a refresh
  * or a dropped connection never silently loses work.
@@ -174,7 +174,7 @@ export function setAnalysis(id: string, analysis: Analysis) {
     p.history.push(
       entry(
         "analysis_run",
-        `Analysis completed: ${analysis.findings.length} findings, ${analysis.guard.verified}/${analysis.guard.proposed} quotes verified${analysis.maskApplied ? `, ${analysis.maskedItems.length} item(s) masked` : ""}`,
+        `Analysis completed: ${analysis.findings.length} findings, ${analysis.guard.verified}/${analysis.guard.proposed} quotes verified${analysis.maskApplied ? `, ${analysis.maskedItems.length} ${analysis.maskedItems.length === 1 ? "item" : "items"} masked` : ""}`,
       ),
     );
     p.brief = { doc: generateBriefDoc(p), generatedAt: now(), savedAt: null, editedByUser: false, basedOnRevision: p.revision };
@@ -292,7 +292,7 @@ export function addGeneratedQuestions(id: string): number {
     const qs = generateQuestions(p);
     added = qs.length;
     p.questions.push(...qs);
-    if (qs.length) p.history.push(entry("question_added", `${qs.length} clarification question(s) generated`));
+    if (qs.length) p.history.push(entry("question_added", `${qs.length} clarification ${qs.length === 1 ? "question" : "questions"} generated`));
     return afterFindingsChange(p);
   });
   return added;
@@ -434,7 +434,7 @@ export function markQuestionsSent(id: string, qids: string[]) {
     const at = now();
     let n = 0;
     for (const q of p.questions) if (qids.includes(q.id) && !q.sentAt) { q.sentAt = at; n++; }
-    if (n) p.history.push(entry("question_sent", `${n} question(s) marked as sent to the client`));
+    if (n) p.history.push(entry("question_sent", `${n} ${n === 1 ? "question" : "questions"} marked as sent to the client`));
     return p;
   });
 }
@@ -455,7 +455,7 @@ export function addDriftCheck(id: string, check: DriftCheck) {
     p.driftChecks = [check, ...(p.driftChecks ?? [])].slice(0, 30);
     const n = check.items.filter((i) => i.kind === "new").length;
     const c = check.items.filter((i) => i.kind === "change").length;
-    p.history.push(entry("drift_checked", `Scope Drift check${check.engine === "rules" ? " (rule-based)" : ""}: ${n} new, ${c} changed, ${check.items.length - n - c} other point(s)`));
+    p.history.push(entry("drift_checked", `Scope Drift check${check.engine === "rules" ? " (rule-based)" : ""}: ${n} new, ${c} changed, ${check.items.length - n - c} other ${check.items.length - n - c === 1 ? "point" : "points"}`));
     return p;
   });
 }

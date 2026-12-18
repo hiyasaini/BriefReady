@@ -1,4 +1,4 @@
-import type { Dimension } from "./schemas";
+import type { ChecklistKey, Dimension } from "./schemas";
 
 /**
  * VAGUE-TERM RULES
@@ -15,9 +15,134 @@ export interface VagueRule {
   dimension: Dimension;
   reason: string;
   suggestion: string;
+  /** the checklist decision this word makes unclear, when it is not implied by the dimension */
+  key?: ChecklistKey;
+  /** marks rules written for Hinglish (Hindi–English) wording */
+  hinglish?: true;
 }
 
+/**
+ * Hinglish (Hindi–English) wording, in Roman and Devanagari script. Checked before the English rules so
+ * the longer Hinglish phrase is quoted ("thoda modern", not just "modern"). Added in Round 3 after
+ * measuring that the rules caught 7 of 35 vague phrases in our Hinglish test requests.
+ */
+const HINGLISH_RULES: VagueRule[] = [
+  {
+    id: "hi_fast_loading", hinglish: true,
+    pattern: "(?:fast|tez|jaldi|turant) (?:load|open|khul|chal)\\p{L}*",
+    label: "Fast loading (Hinglish)", dimension: "technical",
+    reason: "“Fast” or “jaldi load” sets no measurable target for speed.",
+    suggestion: "Is there a speed you need, for example pages opening in under three seconds on a phone?",
+  },
+  {
+    id: "hi_time_asked", hinglish: true,
+    pattern: "(?:ek|do|teen|char|\\d+) (?:hafte|haftey|din|mahine|mahina|week|weeks|days|months)(?: mein| me| main)? (?:ho|ban) ja(?:yega|yegi|ega|egi|ayega|ayegi)\\?",
+    label: "Deadline asked, not agreed (Hinglish)", dimension: "timeline",
+    reason: "The client is asking whether a time frame is possible, so no deadline has been agreed yet.",
+    suggestion: "Which date must this be ready by, and is that date fixed?",
+  },
+  {
+    id: "hi_festival", hinglish: true,
+    pattern: "(?:diwali|deepawali|holi|eid|navratri|durga puja|ganpati|christmas|new year|festival|shaadi|wedding|season)(?: ke)? (?:se )?(?:pehle|pahle|tak|se pehle)",
+    label: "Festival as deadline (Hinglish)", dimension: "timeline",
+    reason: "A festival or season is not an exact date, and the work needs time for testing before it.",
+    suggestion: "What exact date should it be live, keeping a few days for testing before the festival?",
+  },
+  {
+    id: "hi_next_period", hinglish: true,
+    pattern: "(?:next|agle|agla|agli|is|iss) (?:month|mahine|mahina|week|hafte|hafta)(?: tak| ke end tak| ke andar)?",
+    label: "Next month / next week", dimension: "timeline",
+    reason: "“Next month” or “agle hafte” could mean the start or the end of it, a difference of weeks.",
+    suggestion: "Which exact date next month do you need it by?",
+  },
+  {
+    id: "hi_soon", hinglish: true,
+    pattern: "jaldi(?: se| jaldi| hi)?|jldi|jald hi|turant|fatafat|jitna jaldi ho sake|जल्दी(?: से)?|तुरंत|फटाफट",
+    label: "Jaldi / turant", dimension: "timeline",
+    reason: "“Jaldi” or “turant” gives no date, so the schedule and any rush charge cannot be agreed.",
+    suggestion: "What is the latest date this must be ready by?",
+  },
+  {
+    id: "hi_style_sa", hinglish: true,
+    pattern: "(?:achha|accha|acha|achchha|achcha|badhiya|badiya|mast|sundar|zabardast|cute|simple|basic|stylish|classy|fancy|professional|modern|premium|unique|decent|sexy|अच्छा|बढ़िया|सुंदर|मस्त) (?:sa|si|se|wala|wali|type|सा|सी)",
+    label: "“… sa” style (Hinglish)", dimension: "design",
+    reason: "“Achha sa”, “simple sa” or “professional sa” describes a feeling, not a style the designer can follow.",
+    suggestion: "Could you share two or three designs you like and say what you like about them?",
+  },
+  {
+    id: "hi_nicely", hinglish: true,
+    pattern: "(?:achhe|acche|ache|achche|badhiya|sahi|ekdum) (?:se|tarike se|tareeke se|dhang se)",
+    label: "“Achhe se” (Hinglish)", dimension: "design",
+    reason: "“Achhe se” (nicely) does not say what a good result looks like for this client.",
+    suggestion: "How will you judge the result? Is there an example of the quality or style you want?",
+  },
+  {
+    id: "hi_looks_good", hinglish: true,
+    pattern: "(?:achhi|acchi|achi|achchhi|badhiya|sundar|mast|attractive) (?:dikh|lag)\\p{L}*|(?:look|design) (?:achha|accha|badhiya|mast|sundar) (?:hona|ho|chahiye)",
+    label: "“Achhi dikhni chahiye” (Hinglish)", dimension: "design",
+    reason: "Wanting it to look good does not say which style, colours or examples to follow.",
+    suggestion: "Which websites or designs look good to you, and why?",
+  },
+  {
+    id: "hi_slightly_style", hinglish: true,
+    pattern: "thoda(?: sa)? (?:modern|premium|professional|stylish|classy|trendy|trending|unique|simple|fancy|colou?rful|bold)|(?:corporate|premium|rich|classy|royal|desi|trendy|trending|modern|professional) (?:look|feel|style|vibe)",
+    label: "Style word (Hinglish)", dimension: "design",
+    reason: "“Thoda modern” or “corporate look” is a direction, not a design decision.",
+    suggestion: "Could you point to a few examples that have the look you mean?",
+  },
+  {
+    id: "hi_everything", hinglish: true, key: "features",
+    pattern: "sab(?: kuch|kuch)|sabkuch|sab features|saare features|sare features|saari features|saari cheezein|sari cheezein|jo bhi (?:chahiye|zaroori|zaruri)(?: ho)?|jo (?:zaroori|zaruri) ho|सब कुछ|सारे features",
+    label: "“Sab kuch” (Hinglish)", dimension: "functionality",
+    reason: "“Sab features” leaves the feature list open, so the work cannot be estimated.",
+    suggestion: "Which features are essential for launch, and which can come later?",
+  },
+  {
+    id: "approx_quantity", key: "quantity",
+    pattern: "(?:about|around|approx(?:imately)?|roughly|maybe|lagbhag|takriban|karib|kareeb|qareeb|लगभग) \\d[\\d,]*|\\d+ ?(?:-|–|to|or|se|ya) ?\\d+ (?:pages|page|screens|products|items|videos|posts|designs|options|concepts)",
+    label: "Approximate number", dimension: "functionality",
+    reason: "An approximate number (“lagbhag 200”, “5-6 pages”) still leaves the amount of work open.",
+    suggestion: "What is the exact number you need at launch?",
+  },
+  {
+    id: "hi_few", hinglish: true, key: "quantity",
+    pattern: "(?:kuch|thode|thodi|kai) (?:products|pages|features|screens|items|designs|options|photos|videos|posts)|(?:bahut|kaafi|kafi) (?:saare|sare|saari|sari|zyada)|बहुत सारे",
+    label: "“Kuch / bahut saare” (Hinglish)", dimension: "functionality",
+    reason: "“Kuch” (some) or “bahut saare” (many) is not a number, so effort and price stay open.",
+    suggestion: "Exactly how many do you need?",
+  },
+  {
+    id: "hi_you_decide", hinglish: true,
+    pattern: "(?:aap|tum)(?: hi)? (?:dekh lo|dekh lena|decide kar lo|decide karo|decide kar lena|samajh lo|choose kar lo|select kar lo)|(?:aap|aapke|apne|tumhare|aapne) (?:hisaab|hisab) se|jaisa (?:aapko|tumko|aap|tum)(?: ko)? (?:theek|thik|sahi|achha) lage|aap jaano",
+    label: "“Aap dekh lo” (Hinglish)", dimension: "design",
+    reason: "The client hands the decision to you. Without their approval, it can be reopened after the work is done.",
+    suggestion: "Shall I suggest two options for you to choose from, so the final choice is yours?",
+  },
+  {
+    id: "hi_cheap", hinglish: true,
+    pattern: "sast[aie]|budget kam(?: hai)?|kam (?:budget|paise|paison|kharch\\p{L}*|rate|daam)|zyada kharcha mat\\p{L}*|reasonable (?:rate|price|budget)|theek[- ]?thaak (?:rate|price)|सस्ता|सस्ती",
+    label: "“Sasta / budget kam” (Hinglish)", dimension: "responsibilities",
+    reason: "“Sasta” or “budget kam hai” gives no figure, so the scope cannot be matched to the budget.",
+    suggestion: "What budget range do you have in mind, so I can suggest what fits in it?",
+  },
+  {
+    id: "hi_revisions", hinglish: true, key: "revisions",
+    pattern: "\\d ?(?:-|–|se|ya) ?\\d (?:baar|bar)|(?:ek|do|teen) (?:do|teen|char) (?:baar|bar)|jitni baar|kitni bhi baar|unlimited (?:changes|revisions)",
+    label: "Number of changes (Hinglish)", dimension: "responsibilities",
+    reason: "“2-3 baar” as a question or a range does not fix how many rounds of changes are included.",
+    suggestion: "How many rounds of changes should be included in the price?",
+  },
+  {
+    id: "hi_like_app", hinglish: true, key: "features",
+    pattern: "(?:zomato|swiggy|amazon|flipkart|uber|ola|rapido|instagram|whatsapp|netflix|myntra|meesho|paytm|phonepe|zepto|blinkit|urban company|byju'?s|olx|nykaa) (?:type|jaisa|jaisi|jaise|jesa|wala|wali|clone)|\\p{L}+ (?:jaisa|jaisi|jaise|jesa)(?= (?:app|website|site|store|design|logo|banana|chahiye))",
+    label: "“Zomato type” (Hinglish)", dimension: "functionality",
+    reason: "Naming a big app does not say which of its many features are needed; copying all of them is a large project.",
+    suggestion: "Which three or four features of that app do you need first?",
+  },
+];
+
 export const VAGUE_RULES: VagueRule[] = [
+  ...HINGLISH_RULES,
   // More specific phrases first: on overlap the first rule wins (e.g. "load fast" before "fast").
   {
     id: "fast_loading",
@@ -173,6 +298,7 @@ export interface RuleHit {
   dimension: Dimension;
   reason: string;
   suggestion: string;
+  key?: ChecklistKey;
 }
 
 export function detectVagueTerms(text: string, rules: VagueRule[] = VAGUE_RULES): RuleHit[] {
@@ -183,7 +309,7 @@ export function detectVagueTerms(text: string, rules: VagueRule[] = VAGUE_RULES)
       const start = m.index!;
       const end = start + m[0].length;
       if (hits.some((h) => start < h.end && end > h.start)) continue; // first rule wins on overlap
-      hits.push({ ruleId: rule.id, phrase: text.slice(start, end), start, end, dimension: rule.dimension, reason: rule.reason, suggestion: rule.suggestion });
+      hits.push({ ruleId: rule.id, phrase: text.slice(start, end), start, end, dimension: rule.dimension, reason: rule.reason, suggestion: rule.suggestion, key: rule.key });
     }
   }
   return hits.sort((a, b) => a.start - b.start);

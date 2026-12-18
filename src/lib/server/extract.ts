@@ -51,6 +51,6 @@ export async function extractText(kind: ExtractKind, bytes: Uint8Array): Promise
     text = r.value;
   }
   text = text.replace(/\r\n?/g, "\n").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-  if (!text) throw new ExtractError(kind === "pdf" ? "No readable text found. Scanned PDFs (images) are not supported; paste the text instead." : "No readable text found in this file.");
+  if (!text) throw new ExtractError(kind === "pdf" ? "No readable text found. If this is a scanned PDF, upload it in the app, which reads scans on your device, or paste the text." : "No readable text found in this file.");
   return text;
 }

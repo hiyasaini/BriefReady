@@ -1,0 +1,55 @@
+{
+ "engine": "rules",
+ "model": "built-in rules",
+ "runAt": "2026-12-16T16:19:52.551Z",
+ "datasetVersion": 1,
+ "labelledBy": "Reviewed by LOVEYANSH SINGH AND HIYA SAINI (requests 1–31). DRAFT: hin-01 to hin-10, added in Round 3, still to be reviewed",
+ "requests": 41,
+ "failed": 0,
+ "agreement": {
+  "correct": 427,
+  "total": 533
+ },
+ "needsQuestion": {
+  "correct": 460,
+  "total": 533,
+  "caught": 386,
+  "shouldAsk": 403,
+  "falseAlarms": 56
+ },
+ "perStatus": {
+  "confirmed": {
+   "precision": 0.8131868131868132,
+   "recall": 0.5692307692307692,
+   "labelled": 130
+  },
+  "unclear": {
+   "precision": 0.8823529411764706,
+   "recall": 0.25,
+   "labelled": 60
+  },
+  "missing": {
+   "precision": 0.7952941176470588,
+   "recall": 0.9854227405247813,
+   "labelled": 343
+  }
+ },
+ "vague": {
+  "found": 32,
+  "total": 83
+ },
+ "quotes": {
+  "proposed": 136,
+  "verified": 136,
+  "rejected": 0,
+  "shownNotInRequest": 0
+ },
+ "hinglish": {
+  "correct": 143,
+  "total": 182,
+  "requests": 14,
+  "vagueFound": 7,
+  "vagueTotal": 35
+ },
+ "note": "Built-in rules BEFORE the Round 3 Hinglish vague-word rules (same 41 requests). Kept for the before/after comparison."
+}
