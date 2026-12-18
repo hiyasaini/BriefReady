@@ -539,6 +539,22 @@ export type SceneProps = {
   labels: React.RefObject<Array<HTMLElement | null>>;
 };
 
+/**
+ * The canvas spans the whole hero, so the grid floor and glow run behind the headline too. The camera's view
+ * is shifted so the model still sits on the right, where it was. Projection (stage labels, pointer picking)
+ * goes through the same camera, so they stay lined up.
+ */
+function ViewShift({ fraction }: { fraction: number }) {
+  const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  const size = useThree((s) => s.size);
+  useEffect(() => {
+    if (fraction) camera.setViewOffset(size.width, size.height, -size.width * fraction, 0, size.width, size.height);
+    else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  }, [camera, size.width, size.height, fraction]);
+  return null;
+}
+
 export default function ClarityScene(props: SceneProps & { visible: boolean; onFail: () => void; onReady: () => void }) {
   const { visible, onFail, onReady, ...rest } = props;
   return (
@@ -556,6 +572,7 @@ export default function ClarityScene(props: SceneProps & { visible: boolean; onF
       }}
       onPointerMissed={() => { props.setSelected(null); props.setCrystalOpen(false); }}
     >
+      <ViewShift fraction={props.mobile ? 0 : 0.18} />
       <World {...rest} />
     </Canvas>
   );

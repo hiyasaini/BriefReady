@@ -10,19 +10,23 @@ export function EmptyState({
   description,
   action,
   className,
+  as = "h3",
 }: {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
   description: React.ReactNode;
   action?: React.ReactNode;
   className?: string;
+  /** use "h1" when the empty state is the whole page */
+  as?: "h1" | "h3";
 }) {
+  const Heading = as;
   return (
     <div className={cn("flex flex-col items-center justify-center rounded-lg border border-dashed border-line-2 bg-paper/60 px-6 py-12 text-center", className)}>
       <div className="mb-4 grid size-11 place-items-center rounded-lg border border-line bg-white shadow-card">
         <Icon className="size-5 text-ink-2" />
       </div>
-      <h3 className="text-[15px] font-semibold">{title}</h3>
+      <Heading className="text-[15px] font-semibold">{title}</Heading>
       <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-muted">{description}</p>
       {action ? <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div> : null}
     </div>

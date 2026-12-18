@@ -211,7 +211,7 @@ export function EvidenceLens() {
           {analysis.rejectedFindings?.length ? (
             <div className="border-t border-line">
               <button onClick={() => setShowRejected((v) => !v)} aria-expanded={showRejected} className="w-full px-4 py-2.5 text-left text-[12.5px] text-muted hover:text-ink">
-                {showRejected ? "Hide" : "Show"} {analysis.rejectedFindings.length} rejected finding(s)
+                {showRejected ? "Hide" : "Show"} {analysis.rejectedFindings.length} rejected {analysis.rejectedFindings.length === 1 ? "finding" : "findings"}
               </button>
               {showRejected ? (
                 <ul className="divide-y divide-line">

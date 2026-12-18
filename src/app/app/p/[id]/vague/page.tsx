@@ -137,14 +137,14 @@ export default function VagueTermsPage() {
                   <button onClick={() => setShowRules((s) => !s)} aria-expanded={showRules} className="flex w-full items-center justify-between px-6 py-4 text-left">
                     <span>
                       <span className="t-h3 block text-[15px]">How detection works</span>
-                      <span className="t-caption">A rule list of {VAGUE_RULES.length} patterns runs in code on every request; AI phrases count only if the Quote Guard finds them.</span>
+                      <span className="t-caption">A rule list of {VAGUE_RULES.length} patterns ({VAGUE_RULES.filter((r) => r.hinglish).length} for Hinglish, in Roman and Devanagari script) runs in code on every request; AI phrases count only if the Quote Guard finds them.</span>
                     </span>
                     <ChevronDown className={cn("size-4 shrink-0 transition-transform", showRules && "rotate-180")} />
                   </button>
                   {showRules ? (
                     <ul className="grid gap-x-6 gap-y-2 border-t border-line px-6 py-4 sm:grid-cols-2 lg:grid-cols-3">
                       {VAGUE_RULES.map((r) => (
-                        <li key={r.id} className="flex items-center justify-between gap-2 text-[13px]"><span className="font-medium">{r.label}</span><DimensionTag d={r.dimension} /></li>
+                        <li key={r.id} className="flex items-center justify-between gap-2 text-[13px]"><span className="font-medium">{r.label}{r.hinglish ? <span className="ml-1.5 rounded-full bg-suggested-bg px-1.5 py-0.5 text-[10.5px] text-suggested-ink">Hinglish</span> : null}</span><DimensionTag d={r.dimension} /></li>
                       ))}
                     </ul>
                   ) : null}

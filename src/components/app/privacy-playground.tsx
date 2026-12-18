@@ -62,7 +62,7 @@ export function PrivacyPlayground() {
               /^\[(EMAIL|PHONE)_\d+\]$/.test(p) ? <span key={i} className="rounded bg-lime/90 px-1 text-charcoal">{p}</span> : <span key={i}>{p}</span>,
             )}
           </p>
-          {!on && found.length ? <p className="mt-4 rounded-lg border border-coral/40 bg-coral/10 px-3 py-2 text-[12.5px] text-coral">With the mask off, these {found.length} detail(s) would be sent as written.</p> : null}
+          {!on && found.length ? <p className="mt-4 rounded-lg border border-coral/40 bg-coral/10 px-3 py-2 text-[12.5px] text-coral">With the mask off, these {found.length} {found.length === 1 ? "detail" : "details"} would be sent as written.</p> : null}
         </div>
       </div>
 

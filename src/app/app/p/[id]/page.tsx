@@ -53,9 +53,9 @@ export default function OverviewPage() {
 
   const next = [
     { href: `${base}/evidence`, Icon: FileSearch, title: "Review evidence", text: "Check each finding against the client's exact words." },
-    { href: `${base}/vague`, Icon: TextSearch, title: "Investigate vague terms", text: `${flagged} phrase(s) need a concrete meaning.` },
+    { href: `${base}/vague`, Icon: TextSearch, title: "Investigate vague terms", text: `${flagged} ${flagged === 1 ? "phrase" : "phrases"} need a concrete meaning.` },
     { href: `${base}/xray`, Icon: Radar, title: "Open Scope X-Ray", text: `Overall clarity ${score.overall}%: ${LEVEL_META[score.overallLevel].label.toLowerCase()}.` },
-    { href: `${base}/decisions`, Icon: MessagesSquare, title: "Ask the client", text: open ? `${open} open question(s) in the Decision Room.` : "Generate clarification questions." },
+    { href: `${base}/decisions`, Icon: MessagesSquare, title: "Ask the client", text: open ? `${open} open ${open === 1 ? "question" : "questions"} in the Decision Room.` : "Generate clarification questions." },
     { href: `${base}/brief`, Icon: FileText, title: "Edit the brief", text: "A draft built from confirmed facts only." },
   ];
 
@@ -84,7 +84,7 @@ export default function OverviewPage() {
       />
 
       {unverified > 0 ? (
-        <Notice tone="warning" title={`${unverified} finding(s) could not be verified`} className="mt-6">
+        <Notice tone="warning" title={`${unverified} ${unverified === 1 ? "finding" : "findings"} could not be verified`} className="mt-6">
           The AI proposed quotes for these that do not appear in the request. They are marked <b>Unverified</b> and are not treated as agreed scope. Review them in the{" "}
           <Link className="font-medium underline" href={`${base}/evidence?status=unverified`}>Evidence Lens</Link>.
         </Notice>

@@ -30,7 +30,7 @@ export default function HistoryPage() {
       <PageHeader icon={HistoryIcon} eyebrow="History" title="What changed, and where evidence came from" description="Every analysis, correction, client answer and brief change is recorded here, in this browser." />
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <Card>
-          <CardHeader title="Change history" description={`${entries.length} event(s)`} />
+          <CardHeader title="Change history" description={`${entries.length} ${entries.length === 1 ? "event" : "events"}`} />
           <ol className="px-5 py-4">
             {entries.map((e, i) => {
               const Icon = ICON[e.kind] ?? HistoryIcon;

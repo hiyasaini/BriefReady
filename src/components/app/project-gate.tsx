@@ -31,6 +31,7 @@ export function ProjectGate({ children }: { children: React.ReactNode }) {
       <PageBody>
         <EmptyState
           icon={FolderX}
+          as="h1"
           title="Project not found"
           description="This project does not exist in this browser. Projects are saved locally, so they are only available on the device and browser where they were created."
           action={

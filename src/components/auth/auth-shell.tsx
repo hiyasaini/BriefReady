@@ -89,9 +89,9 @@ export function AuthShell({ title, subtitle, children, footer, tab }: { title: s
               </nav>
             ) : null}
 
-            {/* in demo mode there is nothing to sign in to, so the page says so instead of "Welcome back" */}
-            <h1 className="t-h1">{auth.mode === "demo" ? "Welcome to BriefReady" : title}</h1>
-            <p className="mt-2 text-[14.5px] text-muted">{auth.mode === "demo" ? "Start working right away. No account needed." : subtitle}</p>
+            {/* without accounts there is nothing to sign in to, so the page says so instead of "Welcome back" */}
+            <h1 className="t-h1">{auth.mode === "demo" ? "Local development" : auth.mode === "unconfigured" ? "Sign-in is not set up yet" : title}</h1>
+            <p className="mt-2 text-[14.5px] text-muted">{auth.mode === "demo" ? "This copy runs on your own computer without accounts." : auth.mode === "unconfigured" ? "This site has no account service connected, so nobody can sign in." : subtitle}</p>
 
             <div className="mt-7">
               {loading ? (
@@ -101,6 +101,8 @@ export function AuthShell({ title, subtitle, children, footer, tab }: { title: s
                 </div>
               ) : auth.mode === "demo" ? (
                 <DemoCard />
+              ) : auth.mode === "unconfigured" ? (
+                <SetupMissing />
               ) : (
                 children
               )}
@@ -118,23 +120,32 @@ export function AuthShell({ title, subtitle, children, footer, tab }: { title: s
   );
 }
 
+function SetupMissing() {
+  return (
+    <div className="rounded-xl border border-missing/30 bg-missing-bg/60 p-4 text-[13.5px] leading-relaxed text-ink-2" role="status">
+      <p>BriefReady needs accounts to keep each person&apos;s projects private, and this site has none connected yet.</p>
+      <p className="mt-2 text-[12.5px] text-muted">For the site owner: set <code className="font-mono">SUPABASE_URL</code> and <code className="font-mono">SUPABASE_ANON_KEY</code>, run <code className="font-mono">supabase/schema.sql</code>, and redeploy. The README explains each step.</p>
+    </div>
+  );
+}
+
 function DemoCard() {
   return (
     <div>
       <div className="flex items-start gap-3 rounded-xl border border-unclear/30 bg-unclear-bg/60 p-4">
         <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white text-unclear-ink shadow-card"><HardDrive className="size-4" /></span>
         <div>
-          <div className="font-semibold">Local demo mode</div>
-          <p className="mt-1 text-[13px] leading-relaxed text-ink-2">Accounts are not configured on this server, so there is nothing to sign in to.</p>
+          <div className="font-semibold">Local development mode</div>
+          <p className="mt-1 text-[13px] leading-relaxed text-ink-2">Accounts are not configured, so there is nothing to sign in to. This only works on your own computer (localhost); a deployed site always requires sign-in.</p>
         </div>
       </div>
       <ul className="mt-5 space-y-2.5 text-[13.5px] text-ink-2">
-        {["Every feature works", "Projects are saved only in this browser", "No account or password needed"].map((t) => (
+        {["Every feature works", "Projects are saved only in this browser", "For developing and testing only"].map((t) => (
           <li key={t} className="flex items-center gap-2.5"><span className="grid size-5 place-items-center rounded-full bg-confirmed-bg text-confirmed-ink"><Check className="size-3" /></span>{t}</li>
         ))}
       </ul>
       <Link href="/app" className="group mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-terracotta px-4 text-[14.5px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(169,79,72,0.8)] transition-all hover:-translate-y-0.5 hover:bg-terracotta-2">
-        Continue in demo mode <ArrowLeft className="size-4 rotate-180 transition-transform group-hover:translate-x-0.5" />
+        Continue on this computer <ArrowLeft className="size-4 rotate-180 transition-transform group-hover:translate-x-0.5" />
       </Link>
       <details className="group/d mt-5 rounded-lg border border-line bg-paper/70 px-4 py-3 text-[12.5px] text-muted open:bg-paper">
         <summary className="cursor-pointer list-none font-medium text-ink-2 marker:hidden hover:text-ink">How to turn accounts on <span className="text-faint group-open/d:hidden">+</span><span className="hidden text-faint group-open/d:inline">−</span></summary>

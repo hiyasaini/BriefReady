@@ -1,5 +1,5 @@
 "use client";
-import { ClipboardPaste, Lock, ShieldCheck, Sparkles, TextSearch, Wand2 } from "lucide-react";
+import { ClipboardPaste, FileUp, Lock, ShieldCheck, Sparkles, TextSearch, Wand2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/app/page-header";
 import { PrivacyMaskToggle } from "@/components/app/privacy-mask-toggle";
 import { RequestEditor } from "@/components/app/request-editor";
 import { DRAFT_KEY } from "@/components/app/studio-composer";
+import { FILE_ACCEPT, FileProgress, OcrNotice, useRequestFile, type FileOutcome } from "@/components/app/use-request-file";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { FieldError, FieldHint, Input, Label, NativeSelect } from "@/components/ui/field";
@@ -35,6 +36,20 @@ export function AnalyzerScreen() {
   const [text, setText] = useState("");
   const [mask, setMask] = useState(true);
   const [sampleId, setSampleId] = useState<string | null>(null);
+  const reader = useRequestFile();
+  const [outcome, setOutcome] = useState<FileOutcome | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  async function onFile(file: File | undefined) {
+    const r = await reader.read(file);
+    if (fileRef.current) fileRef.current.value = "";
+    if (!r) return;
+    setText(r.text);
+    setSampleId(null);
+    setOutcome(r.ocr ? r : null);
+    if (!name.trim()) setName(r.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 80));
+    if (!r.ocr) toast.success(`Text extracted from ${r.name}`, { description: r.truncated ? `Trimmed to ${MAX.toLocaleString()} characters. Check nothing important was cut.` : "Check it reads correctly before analysing." });
+    else if (r.truncated) toast.info(`Trimmed to ${MAX.toLocaleString()} characters`, { description: "Check nothing important was cut." });
+  }
   const [touched, setTouched] = useState(false);
   const [running, setRunning] = useState(false);
   const [states, setStates] = useState(initialStates);
@@ -66,6 +81,8 @@ export function AnalyzerScreen() {
     const s = SAMPLES.find((x) => x.id === id);
     if (!s) return;
     setSampleId(s.id);
+    setOutcome(null);
+    reader.clearError();
     setName(s.projectName);
     setType(s.projectType);
     setText(s.text);
@@ -80,9 +97,12 @@ export function AnalyzerScreen() {
   const aiMissing = ai.state === "ready" && !ai.aiConfigured;
   const showPipeline = running || (error !== null && states.reading !== "pending");
 
+  const inFlight = useRef(false);
   async function analyse() {
     setTouched(true);
-    if (!name.trim() || len < MIN || len > MAX) return;
+    if (!name.trim() || len < MIN || len > MAX || reader.busy) return;
+    if (inFlight.current) return; // a second click or Enter while the first is starting
+    inFlight.current = true;
     setRunning(true);
     setError(null);
     setDetails({});
@@ -92,14 +112,14 @@ export function AnalyzerScreen() {
     const result = await runAnalysis({ text, projectType: type, maskEnabled: mask }, (u) => {
       if (u.stage === "reading") {
         setStates((s) => ({ ...s, reading: "done", extracting: "active" }));
-        setDetails((d) => ({ ...d, reading: mask ? (u.masked ? `${u.masked} detail(s) masked` : "Nothing to mask") : "Mask off" }));
+        setDetails((d) => ({ ...d, reading: mask ? (u.masked ? `${u.masked} ${u.masked === 1 ? "detail" : "details"} masked` : "Nothing to mask") : "Mask off" }));
       } else if (u.stage === "fallback") {
         setDetails((d) => ({ ...d, extracting: "Gemini unavailable · using built-in rules" }));
       } else if (u.stage === "busy") {
         setDetails((d) => ({ ...d, extracting: `Gemini is busy · retrying (${u.attempt})…` }));
       } else if (u.stage === "vague") {
         setStates((s) => ({ ...s, extracting: "done", vague: "done", validating: "active" }));
-        setDetails((d) => ({ ...d, extracting: "Requirements classified", vague: `${u.flags} term(s) flagged` }));
+        setDetails((d) => ({ ...d, extracting: "Requirements classified", vague: `${u.flags} ${u.flags === 1 ? "term" : "terms"} flagged` }));
       } else if (u.stage === "validating") {
         setStates((s) => ({ ...s, validating: "done", preparing: "active" }));
         setDetails((d) => ({ ...d, validating: `${u.verified}/${u.proposed} quotes verified${u.rejected ? `, ${u.rejected} rejected` : ""}` }));
@@ -112,6 +132,7 @@ export function AnalyzerScreen() {
       });
       setError(result.error);
       setRunning(false);
+      inFlight.current = false;
       return;
     }
     const project = createProject({ name, projectType: type, request: text, maskEnabled: mask, isSample: Boolean(sampleId && SAMPLES.find((s) => s.id === sampleId)?.text === text) });
@@ -157,9 +178,16 @@ export function AnalyzerScreen() {
                   <span aria-live="polite" className={len > MAX ? "text-missing-ink" : ""}>{len.toLocaleString()} / {MAX.toLocaleString()}</span>
                 </div>
               </div>
-              <RequestEditor value={text} onChange={(v) => { setText(v); if (sampleId) setSampleId(null); }} maskEnabled={mask} invalid={Boolean(textError)} describedBy="client-request-hint client-request-err" />
+              <RequestEditor value={text} onChange={(v) => { setText(v); if (sampleId) setSampleId(null); reader.clearError(); }} maskEnabled={mask} invalid={Boolean(textError)} describedBy="client-request-hint client-request-err" />
               <FieldHint id="client-request-hint">Paste it unedited: BriefReady quotes the client&apos;s exact words, so don&apos;t fix typos. Highlights are an instant rule-based preview; the full analysis uses Gemini and the Quote Guard.</FieldHint>
-              <FieldError id="client-request-err">{textError}</FieldError>
+              <FieldError id="client-request-err">{textError ?? reader.error}</FieldError>
+              <div className="flex flex-wrap items-center gap-2">
+                <input ref={fileRef} type="file" accept={FILE_ACCEPT} className="sr-only" id="analyzer-file" aria-label="Upload a file" onChange={(e) => onFile(e.target.files?.[0])} />
+                <Button type="button" variant="outline" size="sm" disabled={reader.busy || running} onClick={() => fileRef.current?.click()}><FileUp /> {reader.busy ? "Reading file…" : "Upload PDF, Word, text or photo"}</Button>
+                <span className="text-[12px] text-muted">Scanned PDFs and photos are read on this device.</span>
+              </div>
+              <FileProgress busy={reader.busy} progress={reader.progress} onStop={reader.stop} />
+              {outcome ? <OcrNotice outcome={outcome} onDismiss={() => setOutcome(null)} /> : null}
               <div className="pt-2">
                 <div className="t-eyebrow mb-2.5 text-muted">Or start from a sample</div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -223,7 +251,7 @@ export function AnalyzerScreen() {
 
           <PrivacyMaskToggle text={text} enabled={mask} onChange={setMask} />
 
-          <Button type="submit" form="analyzer-form" variant="accent" size="lg" className="h-12 w-full text-[15px]" disabled={aiMissing || running}>
+          <Button type="submit" form="analyzer-form" variant="accent" size="lg" className="h-12 w-full text-[15px]" disabled={aiMissing || running || reader.busy}>
             <Sparkles /> {running ? "Analysing…" : "Analyse request"}
           </Button>
           <p className="flex items-start gap-2 text-[12px] leading-relaxed text-muted">

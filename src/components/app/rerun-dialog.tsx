@@ -31,7 +31,7 @@ export function RerunDialog({ project, label = "Re-run analysis", variant = "out
       if (u.stage === "fallback") setDetails((d) => ({ ...d, extracting: "Gemini unavailable" }));
       if (u.stage === "vague") {
         setStates((s) => ({ ...s, extracting: "done", vague: "done", validating: "active" }));
-        setDetails((d) => ({ ...d, vague: `${u.flags} vague term(s) flagged` }));
+        setDetails((d) => ({ ...d, vague: `${u.flags} vague ${u.flags === 1 ? "term" : "terms"} flagged` }));
       }
       if (u.stage === "validating") {
         setStates((s) => ({ ...s, validating: "done", preparing: "active" }));

@@ -130,7 +130,7 @@ export default function XRayPage() {
         <Card className="flex flex-col overflow-hidden xl:col-span-2 2xl:col-span-1">
           <div className="border-b border-line px-5 py-4">
             <h2 className="t-h3 text-[15px]">Unresolved items</h2>
-            <p className="t-caption">{unresolved.length} item(s) keep the score down, highest priority first</p>
+            <p className="t-caption">{unresolved.length} {unresolved.length === 1 ? "item" : "items"} keep the score down, highest priority first</p>
           </div>
           <ul className="scrollbar-thin grid flex-1 divide-y divide-line overflow-y-auto xl:grid-cols-2 xl:divide-y-0 2xl:max-h-[560px] 2xl:grid-cols-1 2xl:divide-y">
             {unresolved.map((f) => (

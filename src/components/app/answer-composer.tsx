@@ -158,7 +158,8 @@ export function AnswerComposer({ project, question, open, onOpenChange }: { proj
                 <input type="checkbox" checked={resolve} onChange={(e) => setResolve(e.target.checked)} className="size-4 accent-[#2f6a4c]" />
                 Mark the question resolved when confirming
               </label>
-              <div className="flex flex-wrap justify-end gap-2 border-t border-line pt-4">
+              {/* kept in view while the dialog scrolls, so the decision buttons are never hidden below the fold */}
+              <div className="sticky -bottom-px z-10 -mx-4 -mb-4 flex flex-wrap justify-end gap-2 rounded-b-lg border-t border-line bg-paper/95 px-4 py-3 backdrop-blur-sm">
                 <Button variant="ghost" className="mr-auto text-missing-ink" onClick={reject}>Reject change</Button>
                 <Button variant="outline" onClick={() => apply("unclear")}>Keep as unclear</Button>
                 <Button onClick={() => apply("confirmed")} variant={review!.state === "clear" ? "primary" : "outline"}>

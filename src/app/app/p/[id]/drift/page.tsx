@@ -92,8 +92,12 @@ export default function DriftPage() {
     .map(({ f, st }) => ({ id: f.id, title: f.title.slice(0, 200), status: st as "confirmed" | "unclear" | "missing", checklistKey: f.checklistKey, quote: (f.resolvedValue ?? f.evidence[0]?.quote ?? null)?.slice(0, 400) ?? null })), [analysis.findings]);
   const agreedCount = scope.filter((s) => s.status === "confirmed").length;
 
+  const [inputError, setInputError] = useState<string | null>(null);
   async function run() {
-    if (message.trim().length < 10) return setError({ code: "invalid_input", message: "Paste the client's new message first.", retryable: false });
+    if (busy) return;
+    const len = message.trim().length;
+    if (len < 10) return setInputError(len ? "This is too short to check. Paste the client's full message." : "Paste the client's new message first.");
+    setInputError(null);
     setBusy(true);
     setError(null);
     const r = await checkDriftApi({ message: message.trim(), projectType: project.projectType, maskEnabled: mask, scope });
@@ -118,13 +122,14 @@ export default function DriftPage() {
         <div className="space-y-5">
           <Card className="p-5">
             <Label htmlFor="drift-msg">Client&apos;s new message</Label>
-            <Textarea id="drift-msg" className="mt-2 min-h-32" placeholder="For example: “Looks great! Can you also add a blog and an online store? And we now need it by next Friday.”" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={6000} />
+            <Textarea id="drift-msg" className="mt-2 min-h-32" placeholder="For example: “Looks great! Can you also add a blog and an online store? And we now need it by next Friday.”" value={message} onChange={(e) => { setMessage(e.target.value); if (inputError) setInputError(null); }} maxLength={6000} aria-invalid={Boolean(inputError)} aria-describedby="drift-msg-err" />
+            {inputError ? <p id="drift-msg-err" role="alert" className="mt-2 text-[13px] text-missing-ink">{inputError}</p> : <span id="drift-msg-err" />}
             <div className="mt-3">
               <PrivacyMaskToggle text={message} enabled={mask} onChange={setMask} />
             </div>
             {agreedCount === 0 ? <Notice tone="warning" title="Nothing is agreed yet" className="mt-3">Every point will look new until findings are confirmed. Confirm the scope in the Evidence Lens or the Answer Loop first for a useful check.</Notice> : null}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <span className="text-[12.5px] text-muted">Compared with {agreedCount} agreed and {scope.length - agreedCount} open point(s).</span>
+              <span className="text-[12.5px] text-muted">Compared with {agreedCount} agreed and {scope.length - agreedCount} open {scope.length - agreedCount === 1 ? "point" : "points"}.</span>
               <Button onClick={run} disabled={busy}>{busy ? <><Loader2 className="animate-spin" /> Checking…</> : <>Check for scope drift <ArrowRight /></>}</Button>
             </div>
             {error ? <div className="mt-4"><ErrorState title="Check failed" message={error.message} onRetry={error.retryable ? run : undefined} /></div> : null}

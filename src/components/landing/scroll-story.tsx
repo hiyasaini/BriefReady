@@ -107,6 +107,12 @@ export function ScrollStory() {
   const words = useTransform(scrollYProgress, [0, 0.12, 0.22], [1, 1, 0]);
   const dimLabels = useTransform(scrollYProgress, [0.62, 0.72, 0.85, 0.92], [0, 1, 1, 0]);
   const finalGlow = useTransform(scrollYProgress, [0.85, 1], [0, 1]);
+  // backdrop: scattered and dim at "Uncertainty", gathering into one warm focus at "Clarity"
+  const scatter = useTransform(scrollYProgress, [0, 0.35, 0.6], [1, 0.55, 0]);
+  const focus = useTransform(scrollYProgress, [0.15, 0.6, 1], [0.15, 0.6, 1]);
+  const focusScale = useTransform(scrollYProgress, [0, 1], [0.7, 1.15]);
+  const floor = useTransform(scrollYProgress, [0, 0.5, 1], [0.3, 0.6, 0.85]);
+  const rings = useTransform(scrollYProgress, [0.5, 0.75, 1], [0, 0.55, 0.9]);
 
   if (reduce) {
     return (
@@ -124,7 +130,27 @@ export function ScrollStory() {
 
   return (
     <div ref={ref} className="relative h-[320vh]">
-      <div className="sticky top-16 grid h-[calc(100svh-4rem)] items-center gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+      <div className="sticky top-16 isolate grid h-[calc(100svh-4rem)] items-center gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden">
+          {/* scattered glows: the vague request */}
+          <motion.div style={{ opacity: scatter }} className="absolute inset-0">
+            <div className="absolute left-[52%] top-[12%] size-[34vmin] rounded-full bg-[radial-gradient(circle,rgba(168,112,140,0.32),transparent_68%)] blur-2xl" />
+            <div className="absolute left-[78%] top-[46%] size-[28vmin] rounded-full bg-[radial-gradient(circle,rgba(150,98,120,0.28),transparent_68%)] blur-2xl" />
+            <div className="absolute left-[58%] top-[64%] size-[30vmin] rounded-full bg-[radial-gradient(circle,rgba(170,104,110,0.26),transparent_68%)] blur-2xl" />
+          </motion.div>
+          {/* one warm focus: the agreed scope */}
+          <motion.div style={{ opacity: focus, scale: focusScale }} className="absolute left-[69%] top-1/2 size-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(242,150,108,0.34),rgba(217,143,118,0.12)_42%,transparent_70%)] blur-xl" />
+          {/* rings that form around the structure */}
+          <motion.svg style={{ opacity: rings }} viewBox="-100 -100 200 200" className="ss-rings absolute left-[69%] top-1/2 size-[64vmin] -translate-x-1/2 -translate-y-1/2">
+            <circle r="96" fill="none" stroke="rgba(242,162,126,0.28)" strokeWidth="0.4" strokeDasharray="2 5" />
+            <circle r="74" fill="none" stroke="rgba(242,162,126,0.22)" strokeWidth="0.35" />
+            <circle r="52" fill="none" stroke="rgba(242,162,126,0.18)" strokeWidth="0.3" strokeDasharray="1 3" />
+          </motion.svg>
+          {/* grid floor, clearer as the scope takes shape */}
+          <motion.div style={{ opacity: floor }} className="absolute inset-x-[-30%] bottom-[-12%] h-[60%] [perspective:520px] [perspective-origin:50%_0%] [mask-image:linear-gradient(to_top,black_15%,transparent_90%)]">
+            <div className="ss-grid absolute inset-0 origin-top [transform:rotateX(62deg)]" />
+          </motion.div>
+        </div>
         <ol className="space-y-2" aria-label="Story stages">
           {SCENES.map((s, i) => (
             <li key={s.k}>

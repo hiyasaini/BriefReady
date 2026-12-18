@@ -397,3 +397,17 @@
 @keyframes la-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .la-rise { animation: la-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .la-drift, .la-spin, .la-spin-rev, .la-rise { animation: none; } }
+
+/* Brief headings stop below the app bar and the sticky editor toolbar when jumped to from the outline */
+.brief-prose h1, .brief-prose h2, .brief-prose h3 { scroll-margin-top: 150px; }
+
+
+/* Scroll story backdrop: grid floor and slowly turning rings */
+.ss-grid {
+  background-image: linear-gradient(rgba(242, 162, 126, 0.17) 1px, transparent 1px), linear-gradient(90deg, rgba(242, 162, 126, 0.17) 1px, transparent 1px);
+  background-size: 60px 60px; animation: ss-grid-drift 30s linear infinite;
+}
+.ss-rings { animation: ss-spin 90s linear infinite; }
+@keyframes ss-grid-drift { to { background-position: 0 60px, 0 0; } }
+@keyframes ss-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .ss-grid, .ss-rings { animation: none; } }

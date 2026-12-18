@@ -33,7 +33,7 @@ export default function CostRiskPage() {
       const f = linked.find((x) => x.clarificationQuestion === text) ?? linked[i];
       addQuestion(project.id, { text, dimension: f?.dimension ?? "functionality", priority: r.severity === "low" ? "low" : r.severity, findingId: f?.id ?? null });
     });
-    toast.success(`${todo.length} question(s) added to Client Questions`);
+    toast.success(`${todo.length} ${todo.length === 1 ? "question" : "questions"} added to Client Questions`);
   }
 
   return (

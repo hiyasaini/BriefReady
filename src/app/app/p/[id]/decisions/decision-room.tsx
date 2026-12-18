@@ -65,7 +65,7 @@ export function DecisionRoom() {
               disabled={pending === 0}
               onClick={() => {
                 const n = addGeneratedQuestions(project.id);
-                toast.success(`${n} question(s) generated`);
+                toast.success(`${n} ${n === 1 ? "question" : "questions"} generated`);
               }}
             >
               <Sparkles /> {pending ? `Generate ${pending} question${pending === 1 ? "" : "s"}` : "All items have questions"}
@@ -171,7 +171,7 @@ export function DecisionRoom() {
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
               <div>
                 <h2 className="text-[15px] font-semibold">Message to the client</h2>
-                <p className="text-[12.5px] text-muted">{awaiting.length} awaiting question(s), high priority first</p>
+                <p className="text-[12.5px] text-muted">{awaiting.length} awaiting {awaiting.length === 1 ? "question" : "questions"}, high priority first</p>
               </div>
               <MailQuestion className="size-5 text-muted" />
             </div>

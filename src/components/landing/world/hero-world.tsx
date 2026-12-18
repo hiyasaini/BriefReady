@@ -118,13 +118,14 @@ export function HeroWorld({ children, fallback }: { children: ReactNode; fallbac
   return (
     <div ref={root} onKeyDown={onKey} className="relative flex flex-col md:block">
       {use3d ? (
-        <div className={cn("pointer-events-auto absolute inset-0 overflow-hidden md:left-[36%]", mobile && "relative h-[62svh]")} data-testid="clarity-world-3d">
-          {/* the scene fades out under the headline so nothing competes with the text */}
+        <div className={cn("pointer-events-auto absolute inset-0 overflow-hidden", mobile && "relative h-[62svh]")} data-testid="clarity-world-3d">
+          {/* the scene spans the whole hero; a soft shade behind the headline keeps the text easy to read */}
           <SceneBoundary onFail={() => setFailed(true)}>
-            <div className="absolute inset-0 md:[mask-image:linear-gradient(to_right,transparent_0,black_16%)]">
+            <div className="absolute inset-0">
             <ClarityScene selected={selected} setSelected={select} crystalOpen={crystalOpen} setCrystalOpen={setCrystalOpen} skip={skip} reduce={reduce} mobile={mobile} visible={visible} onFail={() => setFailed(true)} onReady={() => setSceneReady(true)} hovered={hovered} setHovered={setHovered} labels={labels} />
             </div>
           </SceneBoundary>
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[55%] bg-gradient-to-r from-[#2b1820]/75 via-[#2b1820]/35 to-transparent md:block" />
           {/* stage labels: real buttons, positioned under the 3D stages by the scene */}
           {PORTALS.map((x, i) => (
             <button

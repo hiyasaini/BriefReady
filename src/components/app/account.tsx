@@ -13,7 +13,7 @@ import { relTime } from "@/lib/format";
 import { setStorageScope } from "@/lib/store";
 
 /**
- * Protects the workspace. Demo mode (no accounts configured): open, local projects.
+ * Protects the workspace. Local development (localhost, no accounts): open, local projects. A deployed site without accounts: locked.
  * Accounts on: signed-out visitors are sent to sign in; signed-in users get their own projects, synced.
  */
 export function AccountGate({ children }: { children: ReactNode }) {
@@ -37,6 +37,17 @@ export function AccountGate({ children }: { children: ReactNode }) {
   }, [uid]);
 
   if (auth.mode === "demo" || uid) return <>{children}</>;
+  if (auth.mode === "unconfigured") {
+    return (
+      <div className="container-app py-16">
+        <div className="mx-auto max-w-lg rounded-2xl border border-line bg-white p-8 text-center shadow-card">
+          <h1 className="t-h2">Sign-in is not set up on this site yet</h1>
+          <p className="mt-3 text-[14px] leading-relaxed text-ink-2">BriefReady keeps every person&apos;s projects private behind an account, and this site has no account service connected. Nothing can be saved or analysed until it is.</p>
+          <p className="mt-3 text-[12.5px] text-muted">For the site owner: set SUPABASE_URL and SUPABASE_ANON_KEY, run supabase/schema.sql and redeploy (see the README).</p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="container-app py-10" aria-busy="true">
       <p className="sr-only">{auth.mode === "cloud" && auth.status === "signed_out" ? "Redirecting to sign in…" : "Checking your session…"}</p>
@@ -56,13 +67,13 @@ export function AccountControls() {
       <Popover.Root>
         <Popover.Trigger asChild>
           <button type="button" className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-2.5 py-1 text-[12px] font-medium text-ink-2 hover:border-line-2">
-            <HardDrive className="size-3.5 text-muted" /> <span className="hidden sm:inline">Local demo mode</span>
+            <HardDrive className="size-3.5 text-muted" /> <span className="hidden sm:inline">Local development</span>
           </button>
         </Popover.Trigger>
         <Popover.Portal>
           <Popover.Content align="end" sideOffset={6} className="z-50 w-80 rounded-xl border border-line bg-white p-4 text-[13px] leading-relaxed shadow-pop">
-            <div className="font-semibold">Local demo mode</div>
-            <p className="mt-1 text-ink-2">Accounts are not configured on this server, so there is no sign-in. Your projects are saved only in this browser, on this device.</p>
+            <div className="font-semibold">Local development mode</div>
+            <p className="mt-1 text-ink-2">This copy runs on your own computer without accounts, so there is no sign-in and projects are saved only in this browser. A deployed site always requires sign-in.</p>
             <p className="mt-2 text-muted">To turn on accounts and cloud storage, set SUPABASE_URL and SUPABASE_ANON_KEY on the server and run supabase/schema.sql. See the README.</p>
           </Popover.Content>
         </Popover.Portal>
@@ -70,7 +81,7 @@ export function AccountControls() {
     );
   }
 
-  if (auth.status !== "signed_in") return null;
+  if (auth.mode !== "cloud" || auth.status !== "signed_in") return null;
   const email = auth.user.email ?? "Signed in";
   const status =
     sync.state === "saving" ? { Icon: Loader2, text: "Saving…", cls: "text-muted", spin: true }

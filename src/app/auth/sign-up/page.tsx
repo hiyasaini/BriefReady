@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MailCheck } from "lucide-react";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { DemoAccountHint } from "@/components/auth/demo-account";
+import { GoogleButton } from "@/components/auth/google-button";
 import { AuthForm, EmailField, PasswordField, validEmail } from "@/components/auth/auth-form";
 import { signUp, useAuth } from "@/lib/cloud/auth";
 
@@ -27,6 +29,9 @@ export default function SignUpPage() {
           <p className="mt-2 text-[13.5px] text-ink-2">We sent a confirmation link to <b>{email}</b>. Open it to finish creating your account, then sign in.</p>
         </div>
       ) : (
+        <>
+        <DemoAccountHint />
+        <GoogleButton next="/app" />
         <AuthForm busy={busy} submit="Create account" busyLabel="Creating your studio…" error={error} onSubmit={async () => {
           setTouched(true);
           if (!validEmail(email) || password.length < 8) return;
@@ -40,6 +45,7 @@ export default function SignUpPage() {
           <EmailField value={email} onChange={setEmail} error={emailErr} />
           <PasswordField value={password} onChange={setPassword} error={pwErr} label="Password" autoComplete="new-password" hint="At least 8 characters. Longer is stronger." showStrength />
         </AuthForm>
+        </>
       )}
     </AuthShell>
   );

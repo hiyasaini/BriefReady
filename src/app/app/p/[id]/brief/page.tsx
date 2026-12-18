@@ -133,6 +133,32 @@ export default function BriefPage() {
     };
   }, [dirty, save]);
 
+  // Outline follows the reader: the heading nearest the top of the screen (below the sticky toolbar) is highlighted.
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const hs = docRef.current?.querySelectorAll<HTMLElement>(".ProseMirror h1, .ProseMirror h2, .ProseMirror h3");
+      if (!hs?.length) return;
+      const line = 190; // just below the app bar and the editor toolbar
+      let current = 0;
+      hs.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) current = i; });
+      // at the very bottom, the last heading may never reach the line: highlight it anyway
+      const se = document.scrollingElement;
+      if (se && se.scrollTop + window.innerHeight >= se.scrollHeight - 4) current = hs.length - 1;
+      setActiveH((prev) => (prev === current ? prev : current));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+    return () => {
+      window.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [outline]);
+
   const md = () => docToMarkdown(draft.current);
   const jump = (index: number) => {
     const hs = docRef.current?.querySelectorAll(".ProseMirror h1, .ProseMirror h2, .ProseMirror h3");
@@ -203,6 +229,7 @@ export default function BriefPage() {
                 <li key={`${h.index}-${h.text}`}>
                   <button
                     onClick={() => jump(h.index)}
+                    aria-current={activeH === h.index ? "location" : undefined}
                     className={cn("-ml-px block w-full truncate border-l-2 py-1.5 text-left text-[13px] transition-colors", h.level === 3 ? "pl-6" : "pl-3.5", activeH === h.index ? "border-coral font-medium text-ink" : "border-transparent text-muted hover:text-ink")}
                   >
                     {h.level === 1 && i === 0 ? "Title" : h.text}

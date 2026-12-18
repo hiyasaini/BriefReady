@@ -10,16 +10,33 @@ import { Input, Label } from "@/components/ui/field";
 import { Notice } from "@/components/ui/status";
 import aiFile from "@/data/eval-ai.json";
 import rulesFile from "@/data/eval-rules.json";
+import rulesBefore from "@/data/eval-rules-before-hinglish.json";
 import { useAiStatus } from "@/hooks/use-ai-status";
 import { runAnalysis } from "@/lib/api-client";
 import { CHECKLIST } from "@/lib/checklist";
 import { cn } from "@/lib/cn";
 import { scoreRequest, summarise, type EvalSummary, type Label as L, type RequestResult } from "@/lib/eval";
-import { BASE, evalStore, mergedDataset, resetRequest, saveRun, setChecked, setLabel, setReviewers, setVague } from "@/lib/eval-store";
+import { BASE, BASE_DRIFT, evalStore, mergedDataset, resetRequest, saveRun, setChecked, setLabel, setReviewers, setVague } from "@/lib/eval-store";
 import { downloadText } from "@/lib/local-state";
+import driftAiFile from "@/data/eval-drift-ai.json";
+import driftRulesFile from "@/data/eval-drift-rules.json";
+import type { DriftSummary } from "@/lib/eval-drift";
+import { DriftPanel, DriftRun, DriftTestSet } from "./drift-accuracy";
 
 const fileAi = ("notRun" in aiFile ? null : aiFile) as EvalSummary | null;
 const fileRules = ("notRun" in rulesFile ? null : rulesFile) as EvalSummary | null;
+const fileDriftAi = ("notRun" in driftAiFile ? null : driftAiFile) as unknown as DriftSummary | null;
+const fileDriftRules = ("notRun" in driftRulesFile ? null : driftRulesFile) as unknown as DriftSummary | null;
+
+function Segmented<T extends string>({ value, onChange, options, label, disabled }: { value: T; onChange: (v: T) => void; options: Array<[T, string]>; label: string; disabled?: boolean }) {
+  return (
+    <div role="radiogroup" aria-label={label} className="inline-flex gap-1 rounded-lg bg-cream-2/70 p-1">
+      {options.map(([v, t]) => (
+        <button key={v} type="button" role="radio" aria-checked={value === v} disabled={disabled} onClick={() => onChange(v)} className={cn("rounded-md px-3 py-1.5 text-[13px] font-medium", value === v ? "bg-white text-ink shadow-[0_1px_3px_rgba(50,29,39,0.12)]" : "text-muted hover:text-ink")}>{t}</button>
+      ))}
+    </div>
+  );
+}
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "–");
 const p100 = (x: number | null) => (x == null ? "–" : `${Math.round(x * 100)}%`);
 const when = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -63,6 +80,7 @@ function Panel({ title, Icon, s, source, empty }: { title: string; Icon: typeof 
               ["False alarms (clear points asked again)", String(s.needsQuestion.falseAlarms)],
               ["Vague phrases caught", `${pct(s.vague.found, s.vague.total)} (${s.vague.found}/${s.vague.total})`],
               ["Hinglish requests, exact agreement", pct(s.hinglish.correct, s.hinglish.total)],
+              ...(s.hinglish.vagueTotal ? [["Hinglish vague phrases caught", `${pct(s.hinglish.vagueFound ?? 0, s.hinglish.vagueTotal)} (${s.hinglish.vagueFound}/${s.hinglish.vagueTotal})`]] : []),
               ["Requests that failed to analyse", String(s.failed)],
             ].map(([k, v]) => <div key={k} className="flex items-center justify-between gap-4 py-1.5"><dt className="text-ink-2">{k}</dt><dd className="font-medium tabular-nums">{v}</dd></div>)}
           </dl>
@@ -77,6 +95,28 @@ function Panel({ title, Icon, s, source, empty }: { title: string; Icon: typeof 
   );
 }
 
+/* ---------------- Hinglish before / after ---------------- */
+
+function HinglishCompare({ after }: { after: EvalSummary }) {
+  const before = rulesBefore as unknown as Omit<EvalSummary, "results">;
+  const rows: Array<[string, string, string]> = [
+    ["Hinglish vague phrases caught", `${pct(before.hinglish.vagueFound ?? 0, before.hinglish.vagueTotal ?? 0)} (${before.hinglish.vagueFound}/${before.hinglish.vagueTotal})`, `${pct(after.hinglish.vagueFound ?? 0, after.hinglish.vagueTotal ?? 0)} (${after.hinglish.vagueFound}/${after.hinglish.vagueTotal})`],
+    ["Hinglish decisions, exact agreement", pct(before.hinglish.correct, before.hinglish.total), pct(after.hinglish.correct, after.hinglish.total)],
+    ["All requests, exact agreement", pct(before.agreement.correct, before.agreement.total), pct(after.agreement.correct, after.agreement.total)],
+    ["False alarms", String(before.needsQuestion.falseAlarms), String(after.needsQuestion.falseAlarms)],
+  ];
+  return (
+    <Card className="mt-4 p-6" data-testid="hinglish-compare">
+      <h2 className="text-[15px] font-semibold">Hinglish rules: before and after (built-in rules)</h2>
+      <p className="mt-1 max-w-3xl text-[13px] text-ink-2">Round 3 added rules for Hinglish vague words such as “jaldi”, “achha sa”, “sab features” and “lagbhag 200”, in Roman and Devanagari script. Same {after.hinglish.requests} Hinglish requests, measured before and after. The 10 newest requests were written before the rules, but by the same team, so treat the “after” figure as an upper bound until the labels are reviewed.</p>
+      <table className="mt-3 w-full max-w-2xl text-[13px]">
+        <thead><tr className="text-left text-[11.5px] uppercase tracking-wide text-muted"><th className="py-1.5 font-medium">Measure</th><th className="font-medium">Before</th><th className="font-medium">After</th></tr></thead>
+        <tbody className="divide-y divide-line">{rows.map(([k, b, a]) => <tr key={k}><td className="py-1.5 text-ink-2">{k}</td><td className="tabular-nums">{b}</td><td className="font-medium tabular-nums">{a}</td></tr>)}</tbody>
+      </table>
+    </Card>
+  );
+}
+
 /* ---------------- run ---------------- */
 
 function RunTab({ onDone }: { onDone: () => void }) {
@@ -85,6 +125,7 @@ function RunTab({ onDone }: { onDone: () => void }) {
   const [quick, setQuick] = useState(false);
   const [pace, setPace] = useState(true);
   const [running, setRunning] = useState(false);
+  const [set, setSet] = useState<"requests" | "drift">("requests");
   const [log, setLog] = useState<Array<{ id: string; ok: boolean; text: string }>>([]);
   const abort = useRef<AbortController | null>(null);
   const ds = mergedDataset(st);
@@ -127,13 +168,17 @@ function RunTab({ onDone }: { onDone: () => void }) {
   return (
     <Card className="p-6">
       <h2 className="text-[16px] font-semibold">Run the benchmark with Gemini</h2>
-      <p className="mt-1 max-w-3xl text-[13.5px] text-ink-2">Each test request is analysed by the real pipeline (Gemini, Zod validation and Quote Guard), then compared with the labels as they are now in the Test set tab. Results stay in this browser; export them from the Results tab.</p>
+      <div className="mt-3"><Segmented label="Test set to run" value={set} onChange={setSet} disabled={running} options={[["requests", `Client requests (${ds.requests.length})`], ["drift", `Scope Drift follow-ups (${BASE_DRIFT.cases.length})`]]} /></div>
+      <p className="mt-3 max-w-3xl text-[13.5px] text-ink-2">{set === "requests" ? "Each test request is analysed by the real pipeline (Gemini, Zod validation and Quote Guard)" : "Each follow-up message is checked by the real Scope Drift pipeline (Gemini, Zod validation and Quote Guard) against its agreed scope"}, then compared with the labels as they are now in the Test set tab. Results stay in this browser; export them from the Results tab.</p>
       {aiOff ? <Notice tone="warning" title="AI is not configured" className="mt-4">Add GEMINI_API_KEY on the server to run the benchmark.</Notice> : null}
       <div className="mt-4 flex flex-wrap gap-4 text-[13.5px]">
-        <label className="flex items-center gap-2"><input type="radio" checked={!quick} onChange={() => setQuick(false)} disabled={running} /> All {ds.requests.length} requests</label>
+        <label className="flex items-center gap-2"><input type="radio" checked={!quick} onChange={() => setQuick(false)} disabled={running} /> All {set === "requests" ? `${ds.requests.length} requests` : `${BASE_DRIFT.cases.length} messages`}</label>
         <label className="flex items-center gap-2"><input type="radio" checked={quick} onChange={() => setQuick(true)} disabled={running} /> Quick check (first 5)</label>
         <label className="flex items-center gap-2"><input type="checkbox" checked={pace} onChange={(e) => setPace(e.target.checked)} disabled={running} /> Pace requests 4 s apart (free tier)</label>
       </div>
+      {set === "drift" ? (
+        <div className="mt-4">{aiOff ? null : <DriftRun quick={quick} pace={pace} running={running} setRunning={setRunning} onDone={onDone} />}</div>
+      ) : (
       <div className="mt-4 flex gap-2">
         {running ? (
           <Button variant="outline" onClick={() => abort.current?.abort()}><Square /> Stop</Button>
@@ -141,7 +186,8 @@ function RunTab({ onDone }: { onDone: () => void }) {
           <Button variant="accent" onClick={run} disabled={aiOff}><Play /> Run benchmark</Button>
         )}
       </div>
-      {running || log.length ? (
+      )}
+      {set === "requests" && (running || log.length) ? (
         <div className="mt-5">
           <div className="flex items-center justify-between text-[12.5px] text-muted">
             <span>{running ? <span className="inline-flex items-center gap-1.5"><Loader2 className="size-3.5 animate-spin" /> Analysing {Math.min(log.length + 1, list.length)} of {list.length}…</span> : `Done: ${log.length} of ${list.length}`}</span>
@@ -166,15 +212,20 @@ function TestSetTab() {
   const ds = mergedDataset(st);
   const [open, setOpen] = useState<string | null>(null);
   const checked = BASE.requests.filter((r) => st.checked[r.id]).length;
+  const [set, setSet] = useState<"requests" | "drift">("requests");
   return (
     <Card className="p-6">
       <h2 className="text-[16px] font-semibold">Review the test labels</h2>
-      <p className="mt-1 max-w-3xl text-[13.5px] text-ink-2">For each request, check that every decision is labelled the way you would label it: <b>Confirmed</b> = stated concretely, <b>Unclear</b> = mentioned but too vague, <b>Missing</b> = not mentioned. Tick “Checked” when you agree. Edits are saved in this browser.</p>
+      <div className="mt-3"><Segmented label="Test set to review" value={set} onChange={setSet} options={[["requests", `Client requests (${BASE.requests.length})`], ["drift", `Scope Drift follow-ups (${BASE_DRIFT.cases.length})`]]} /></div>
+      <p className="mt-3 max-w-3xl text-[13.5px] text-ink-2">{set === "drift" ? "Enter your names, then review the Scope Drift labels below." : <>For each request, check that every decision is labelled the way you would label it: <b>Confirmed</b> = stated concretely, <b>Unclear</b> = mentioned but too vague, <b>Missing</b> = not mentioned. Tick “Checked” when you agree. Edits are saved in this browser.</>}</p>
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <div className="min-w-64 flex-1"><Label htmlFor="reviewers">Reviewed by</Label><Input id="reviewers" className="mt-1.5" placeholder="Your names, e.g. Hiya Saini and Loveyansh Singh" value={st.reviewers} onChange={(e) => setReviewers(e.target.value)} /></div>
+        {set === "requests" ? <>
         <div className="pb-2 text-[13px] text-muted"><b className="text-ink">{checked}</b> of {BASE.requests.length} checked</div>
         <Button variant="outline" onClick={() => downloadText("eval-requests.json", JSON.stringify(ds, null, 1))}><Download /> Export reviewed labels</Button>
+        </> : null}
       </div>
+      {set === "drift" ? <div className="mt-5"><DriftTestSet /></div> : <>
       <p className="mt-2 text-[12px] text-muted">To use the reviewed labels for <code className="font-mono">npm run eval</code> too, replace <code className="font-mono">src/data/eval-requests.json</code> with the exported file.</p>
       <ul className="mt-5 divide-y divide-line rounded-xl border border-line">
         {ds.requests.map((r) => {
@@ -219,6 +270,7 @@ function TestSetTab() {
           );
         })}
       </ul>
+      </>}
     </Card>
   );
 }
@@ -230,7 +282,7 @@ export function AccuracyClient() {
   const [tab, setTab] = useState("results");
   const ai = st.lastRun ?? fileAi;
   const aiSource = st.lastRun ? "run in this browser" : fileAi ? "saved results file" : undefined;
-  const draft = (ai ?? fileRules)?.labelledBy.startsWith("DRAFT") ?? true;
+  const draft = [BASE.labelledBy, BASE_DRIFT.labelledBy].some((l) => l.includes("DRAFT"));
   const trigger = "rounded-md px-3.5 py-1.5 text-[13.5px] font-medium text-muted outline-none transition-colors hover:text-ink data-[state=active]:bg-white data-[state=active]:text-ink data-[state=active]:shadow-[0_1px_3px_rgba(50,29,39,0.12)] focus-visible:ring-2 focus-visible:ring-coral";
   return (
     <PageBody>
@@ -243,12 +295,20 @@ export function AccuracyClient() {
         </Tabs.List>
 
         <Tabs.Content value="results" className="mt-5 outline-none">
-          {draft ? <Notice tone="warning" title="Labels not reviewed yet" className="mb-4">The test labels are drafts. Review them in the Test set tab; until then, treat these numbers as provisional.</Notice> : null}
+          {draft ? <Notice tone="warning" title="Some labels are not reviewed yet" className="mb-4">Labels marked DRAFT below were written for testing and have not been checked by the team. Review them in the Test set tab; until then, treat those numbers as provisional.</Notice> : null}
           <div className="grid gap-4 xl:grid-cols-2">
             <Panel title="Gemini analysis" Icon={Bot} s={ai} source={aiSource} empty={<>Not run yet. Open <b>Run benchmark</b> to run it here, or run <code className="font-mono">npm run eval</code>.</>} />
             <Panel title="Built-in rules (fallback)" Icon={Cpu} s={fileRules} source={fileRules ? "saved results file" : undefined} empty={<>Not run yet. Run <code className="font-mono">npm run eval:rules</code>.</>} />
           </div>
           {st.lastRun ? <Button variant="outline" className="mt-4" onClick={() => downloadText("eval-ai.json", JSON.stringify(st.lastRun, null, 1))}><Download /> Export this browser&apos;s results</Button> : null}
+          {fileRules?.hinglish.vagueTotal ? <HinglishCompare after={fileRules} /> : null}
+          <h2 className="mt-8 text-[18px] font-semibold">Scope Drift: is a later message extra work?</h2>
+          <p className="mt-1 max-w-3xl text-[13.5px] text-ink-2">{BASE_DRIFT.cases.length} follow-up client messages, each checked against an agreed scope. Every point is labelled as new work, a change, an answer, already agreed or unclear. The headline is how far you can trust an “extra work” flag before you ask a client for more money or time.</p>
+          <div className="mt-4 grid gap-4 xl:grid-cols-2">
+            <DriftPanel title="Gemini Scope Drift" s={st.lastDriftRun ?? fileDriftAi} source={st.lastDriftRun ? "run in this browser" : fileDriftAi ? "saved results file" : undefined} empty={<>Not run yet. Open <b>Run benchmark</b>, choose Scope Drift follow-ups, and run it here.</>} />
+            <DriftPanel title="Built-in rules (fallback)" s={fileDriftRules} source={fileDriftRules ? "saved results file" : undefined} empty={<>Not run yet. Run <code className="font-mono">npm run eval:drift:rules</code>.</>} />
+          </div>
+          {st.lastDriftRun ? <Button variant="outline" className="mt-4" onClick={() => downloadText("eval-drift-ai.json", JSON.stringify(st.lastDriftRun, null, 1))}><Download /> Export this browser&apos;s Scope Drift results</Button> : null}
           <Card className="mt-4 p-6">
             <div className="flex items-center gap-2.5"><FlaskConical className="size-4 text-coral-ink" /><h2 className="text-[15px] font-semibold">How this is measured</h2></div>
             <ul className="mt-3 space-y-1.5 text-[13.5px] leading-relaxed text-ink-2">

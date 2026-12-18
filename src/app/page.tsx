@@ -114,7 +114,7 @@ export default function LandingPage() {
         </section>
 
         {/* TRANSFORMATION: scroll story */}
-        <section id="transformation" aria-labelledby="transformation-h" className="surface-dark scroll-mt-16 pt-20 md:pt-28">
+        <section id="transformation" aria-labelledby="transformation-h" className="surface-dark scroll-mt-16 overflow-x-clip pt-20 md:pt-28">
           <div className="container-app">
             <Reveal>
               <div className="t-eyebrow text-white/45">The transformation</div>

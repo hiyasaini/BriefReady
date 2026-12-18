@@ -53,7 +53,7 @@ export default function QuestionsPage() {
         actions={
           <>
             <Button variant="outline" onClick={() => setEditing(null)}><Plus /> Add question</Button>
-            <Button variant="accent" disabled={pending === 0} onClick={() => toast.success(`${addGeneratedQuestions(project.id)} question(s) generated`)}>
+            <Button variant="accent" disabled={pending === 0} onClick={() => { const n = addGeneratedQuestions(project.id); toast.success(`${n} ${n === 1 ? "question" : "questions"} generated`); }}>
               <Sparkles /> {pending ? `Generate ${pending} question${pending === 1 ? "" : "s"}` : "All items have questions"}
             </Button>
           </>
@@ -74,7 +74,7 @@ export default function QuestionsPage() {
           </div>
 
           {project.questions.length === 0 ? (
-            <EmptyState icon={MailQuestion} title="No questions yet" description={pending ? `${pending} unclear or missing item(s) can become client questions.` : "Every scored item is confirmed, so there is nothing to ask."} action={pending ? <Button variant="accent" onClick={() => toast.success(`${addGeneratedQuestions(project.id)} question(s) generated`)}><Sparkles /> Generate questions</Button> : undefined} />
+            <EmptyState icon={MailQuestion} title="No questions yet" description={pending ? `${pending} unclear or missing ${pending === 1 ? "item" : "items"} can become client questions.` : "Every scored item is confirmed, so there is nothing to ask."} action={pending ? <Button variant="accent" onClick={() => { const n = addGeneratedQuestions(project.id); toast.success(`${n} ${n === 1 ? "question" : "questions"} generated`); }}><Sparkles /> Generate questions</Button> : undefined} />
           ) : list.length === 0 ? (
             <Card className="px-6 py-10 text-center text-[13.5px] text-muted">No {filter} questions.</Card>
           ) : (
@@ -117,7 +117,7 @@ export default function QuestionsPage() {
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <div>
                 <h2 className="text-[15px] font-semibold text-white">Message to the client</h2>
-                <p className="text-[12.5px] text-white/50">{awaiting.length} awaiting question(s), high priority first</p>
+                <p className="text-[12.5px] text-white/50">{awaiting.length} awaiting {awaiting.length === 1 ? "question" : "questions"}, high priority first</p>
               </div>
               <MailQuestion className="size-5 text-white/40" />
             </div>
