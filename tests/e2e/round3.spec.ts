@@ -56,7 +56,7 @@ test("Clarity World portals, document import, risks, observatory, decisions, bri
   await expect(page.getByRole("heading", { name: /to settle before you quote/ })).toBeVisible();
   await expect(page.getByRole("link", { name: "“launch it soon”" }).first()).toBeVisible();
   await page.getByRole("button", { name: /Ask the client \(\d\)/ }).first().click();
-  await expect(page.getByText(/question\(s\) added to Client Questions/)).toBeVisible();
+  await expect(page.getByText(/questions? added to Client Questions/)).toBeVisible();
 
   // Observatory: six clickable objects drive the drill-down
   await page.goto(`${base}/xray`);

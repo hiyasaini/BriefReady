@@ -24,6 +24,10 @@ create index if not exists projects_user_updated_idx on public.projects (user_id
 -- Row-level security: a user can only ever see and change their own projects.
 alter table public.projects enable row level security;
 
+-- Only signed-in users may touch the table at all; row-level security below then limits each to their own rows.
+revoke all on public.projects from anon;
+grant select, insert, update, delete on public.projects to authenticated;
+
 drop policy if exists "projects_select_own" on public.projects;
 create policy "projects_select_own" on public.projects for select using (auth.uid() = user_id);
 

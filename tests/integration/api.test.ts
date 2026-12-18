@@ -6,7 +6,8 @@ import { POST as drift } from "@/app/api/drift/route";
 import { GET as status } from "@/app/api/status/route";
 import { BUSINESS_REQUEST, goodBusiness } from "../fixtures/model-outputs";
 
-const req = (body: unknown) => new Request("http://x/api", { method: "POST", headers: { "content-type": "application/json" }, body: typeof body === "string" ? body : JSON.stringify(body) });
+// requests reach the server as on the developer's own computer (local development, no accounts)
+const req = (body: unknown, host = "localhost:3000") => new Request(`http://${host}/api`, { method: "POST", headers: { "content-type": "application/json", host }, body: typeof body === "string" ? body : JSON.stringify(body) });
 const geminiReply = (text: string, status = 200) =>
   new Response(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text }] } }] }), { status, headers: { "content-type": "application/json" } });
 async function ndjson(res: Response) {
@@ -32,9 +33,18 @@ describe("API routes", () => {
 
   it("status reports configuration without exposing the key", async () => {
     global.fetch = vi.fn().mockResolvedValue(new Response("{}", { status: 404 })) as typeof fetch; // model lookup unavailable
-    const j = await (await status()).json();
+    const j = await (await status(new Request("http://localhost/api/status"))).json();
     expect(j.data.aiConfigured).toBe(true);
     expect(JSON.stringify(j)).not.toContain("unit-test-key");
+  });
+
+  it("a deployed site without accounts refuses AI work, and says why", async () => {
+    const res = await analyze(req({ text: "We need a five page website for our bakery with an order form.", projectType: "website", maskEnabled: true }, "brief-ready.vercel.app"));
+    expect(res.status).toBe(503);
+    expect(await res.text()).toContain("Sign-in is not set up on this site yet");
+    const st = await (await status(new Request("https://brief-ready.vercel.app/api/status", { headers: { host: "brief-ready.vercel.app" } }))).json();
+    expect(st.data.localDev).toBe(false);
+    expect(st.data.accounts).toBe(null);
   });
 
   it("rejects invalid input with 400", async () => {

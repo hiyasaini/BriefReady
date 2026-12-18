@@ -25,7 +25,7 @@ test("complete journey: analyse → verify → vague terms → X-Ray → questio
   await page.waitForURL(/\/app\/p\/[^/]+$/);
 
   // Overview: counts and Quote Guard rejection surfaced
-  await expect(page.getByText("1 finding(s) could not be verified")).toBeVisible();
+  await expect(page.getByText("1 finding could not be verified")).toBeVisible();
   await expect(page.getByText("4 of 5 AI quotes were found word for word")).toBeVisible();
   const base = page.url();
 

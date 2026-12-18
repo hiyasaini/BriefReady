@@ -5,7 +5,7 @@ test.use({ baseURL: CLOUD, viewport: { width: 1440, height: 900 } });
 
 async function signUp(page: Page, email: string) {
   await page.goto("/auth/sign-up");
-  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Password", { exact: true }).fill("password123");
   await page.getByRole("button", { name: "Create account" }).click();
   await page.waitForURL(/\/app$/);
@@ -29,7 +29,7 @@ test("accounts: protected routes, sign up/in/out, per-user cloud storage, server
 
   // validation
   await page.goto("/auth/sign-up");
-  await page.getByLabel("Email").fill("not-an-email");
+  await page.getByLabel("Email", { exact: true }).fill("not-an-email");
   await page.getByLabel("Password", { exact: true }).fill("short");
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByText("Enter a valid email address.")).toBeVisible();
@@ -56,17 +56,17 @@ test("accounts: protected routes, sign up/in/out, per-user cloud storage, server
   await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
 
   // wrong password
-  await page.getByLabel("Email").fill("alice@studio.test");
+  await page.getByLabel("Email", { exact: true }).fill("alice@studio.test");
   await page.getByLabel("Password", { exact: true }).fill("wrong-password");
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page.getByRole("alert").filter({ hasText: "That email and password don't match an account." })).toBeVisible();
 
   // A signs in on a "new device" (empty local storage): the project comes back from the cloud
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await page.getByLabel("Email").fill("alice@studio.test");
+  await page.getByLabel("Email", { exact: true }).fill("alice@studio.test");
   await page.getByLabel("Password", { exact: true }).fill("password123");
-  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await page.waitForURL(/\/app$/);
   await expect(page.getByRole("link", { name: "Business Website" }).first()).toBeVisible();
 
@@ -74,16 +74,60 @@ test("accounts: protected routes, sign up/in/out, per-user cloud storage, server
   await signOut(page);
   await page.getByRole("link", { name: "Forgot your password?" }).click();
   await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
-  await page.getByLabel("Email").fill("alice@studio.test");
+  await page.getByLabel("Email", { exact: true }).fill("alice@studio.test");
   await page.getByRole("button", { name: "Send reset link" }).click();
   await expect(page.getByText("Check your email")).toBeVisible();
 });
 
-test("demo mode is clearly labelled when accounts are not configured", async ({ page }) => {
+test("without accounts, localhost runs as clearly labelled local development", async ({ page }) => {
   await page.goto("http://localhost:3200/auth/sign-in");
-  await expect(page.getByText("Local demo mode")).toBeVisible();
-  await expect(page.getByText(/Accounts are not configured on this server/)).toBeVisible();
-  await page.getByRole("link", { name: "Continue in demo mode" }).click();
+  await expect(page.getByRole("heading", { name: "Local development" })).toBeVisible();
+  await expect(page.getByText(/a deployed site always requires sign-in/)).toBeVisible();
+  await page.getByRole("link", { name: "Continue on this computer" }).click();
   await page.waitForURL(/\/app$/);
-  await expect(page.getByRole("button", { name: /Local demo mode/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Local development/ })).toBeVisible();
+});
+
+test("Google sign-in: the button sends the browser to Google through Supabase, back to the app", async ({ page }) => {
+  await page.goto("/auth/sign-in?next=/app/projects");
+  const google = page.getByRole("button", { name: "Continue with Google" });
+  await expect(google).toBeVisible();
+  const nav = page.waitForRequest((r) => r.url().includes("/auth/v1/authorize"));
+  await google.click();
+  const url = new URL((await nav).url());
+  expect(url.searchParams.get("provider")).toBe("google");
+  expect(url.searchParams.get("redirect_to")).toBe("http://localhost:3201/app/projects");
+  await page.goto("/auth/sign-up");
+  await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
+});
+
+test("Google sign-in and the demo account are hidden when accounts are off", async ({ page }) => {
+  await page.goto("http://localhost:3200/auth/sign-in");
+  await expect(page.getByRole("heading", { name: "Local development" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Demo account" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Continue with Google" })).toHaveCount(0);
+});
+
+test("demo account: shown on sign-in, one click signs in, and its password cannot be changed", async ({ page }) => {
+  // the demo user must exist in Supabase; create it once on the mock, as the README tells the owner to do
+  await page.goto("/auth/sign-up");
+  await expect(page.getByText("Just looking around?")).toBeVisible();
+  await page.getByLabel("Email", { exact: true }).fill("demo@briefready.test");
+  await page.getByLabel("Password", { exact: true }).fill("demo-pass-2026");
+  await page.getByRole("button", { name: "Create account" }).click();
+  await page.waitForURL(/\/app$/);
+  await signOut(page);
+
+  await page.goto("/auth/sign-in?next=/app/projects");
+  const card = page.getByRole("region", { name: "Demo account" });
+  await expect(card.getByTestId("demo-email")).toHaveText("demo@briefready.test");
+  await expect(card.getByTestId("demo-password")).toHaveText("demo-pass-2026");
+  await card.getByRole("button", { name: "Sign in with the demo account" }).click();
+  await page.waitForURL(/\/app\/projects$/);
+  await expect(page.getByRole("button", { name: /^Account: demo@briefready.test/ })).toBeVisible();
+
+  await page.goto("/auth/reset");
+  await page.getByLabel("New password").fill("taken-over-123");
+  await page.getByRole("button", { name: "Save new password" }).click();
+  await expect(page.getByText("The demo account's password can't be changed")).toBeVisible();
 });

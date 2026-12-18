@@ -8,7 +8,7 @@ import { analyzeRequest } from "@/lib/server/run";
 import { isGeminiConfigured } from "@/lib/server/gemini";
 
 /** Loads .env.local so `npm run eval` uses the same Gemini key as the app. Prints no secrets. */
-function loadEnvLocal() {
+export function loadEnvLocal() {
   try {
     for (const line of fs.readFileSync(path.resolve(".env.local"), "utf8").split(/\r?\n/)) {
       const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
@@ -56,6 +56,7 @@ BriefReady accuracy · ${engine === "ai" ? `AI (${s.model})` : "built-in rules"}
   False alarms (clear points asked again):      ${nq.falseAlarms}
   Vague phrases caught:                         ${pct(s.vague.found, s.vague.total)}  (${s.vague.found}/${s.vague.total})
   Hinglish requests, exact agreement:          ${pct(s.hinglish.correct, s.hinglish.total)}
+  Hinglish vague phrases caught:                ${pct(s.hinglish.vagueFound ?? 0, s.hinglish.vagueTotal ?? 0)}  (${s.hinglish.vagueFound}/${s.hinglish.vagueTotal} in ${s.hinglish.requests} requests)
   Quotes: ${s.quotes.proposed} proposed, ${s.quotes.rejected} rejected by Quote Guard, ${s.quotes.shownNotInRequest} shown that are not in the request
 Saved to ${path.relative(process.cwd(), file)}. Restart or redeploy the app to see it on the Accuracy page.
 Labels: ${dataset.labelledBy}
