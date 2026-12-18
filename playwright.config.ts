@@ -29,7 +29,7 @@ export default defineConfig({
     {
       command: `npx next start -p ${CLOUD_PORT}`,
       port: CLOUD_PORT,
-      env: { GEMINI_API_KEY: "e2e-test-key", GEMINI_API_BASE: "http://127.0.0.1:4011", SUPABASE_URL: "http://127.0.0.1:4012", SUPABASE_ANON_KEY: "e2e-anon-key" },
+      env: { GEMINI_API_KEY: "e2e-test-key", GEMINI_API_BASE: "http://127.0.0.1:4011", SUPABASE_URL: "http://127.0.0.1:4012", SUPABASE_ANON_KEY: "e2e-anon-key", GOOGLE_SIGN_IN: "on", DEMO_ACCOUNT_EMAIL: "demo@briefready.test", DEMO_ACCOUNT_PASSWORD: "demo-pass-2026" },
       reuseExistingServer: false,
       timeout: 60_000,
     },
