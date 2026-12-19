@@ -1,4 +1,5 @@
 "use client";
+import { PACE_MS, pause, withRetry } from "@/lib/eval-retry";
 import { CheckCircle2, Download, GitCompareArrows, Loader2, Play, Quote, Square, XCircle } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
@@ -68,6 +69,7 @@ export function DriftPanel({ title, s, source, empty }: { title: string; s: Drif
 export function DriftRun({ quick, pace, running, setRunning, onDone }: { quick: boolean; pace: boolean; running: boolean; setRunning: (v: boolean) => void; onDone: () => void }) {
   const st = evalStore.use();
   const [log, setLog] = useState<Array<{ id: string; ok: boolean; text: string }>>([]);
+  const [waiting, setWaiting] = useState("");
   const abort = useRef<AbortController | null>(null);
   const ds = mergedDrift(st);
   const list = quick ? ds.cases.slice(0, 5) : ds.cases;
@@ -83,7 +85,7 @@ export function DriftRun({ quick, pace, running, setRunning, onDone }: { quick: 
     let model = "gemini";
     for (const [i, c] of list.entries()) {
       if (ctrl.signal.aborted) break;
-      const r = await checkDriftApi({ message: c.message, projectType: c.projectType, maskEnabled: true, scope: c.scope });
+      const r = await withRetry(() => checkDriftApi({ message: c.message, projectType: c.projectType, maskEnabled: true, scope: c.scope }), ctrl.signal, (sec, n) => setWaiting(sec ? `Gemini or the server is busy: waiting ${sec} s, then trying ${c.id} again (try ${n + 1} of 4)` : ""), pace ? undefined : []);
       if (ctrl.signal.aborted) break;
       let res: DriftCaseResult;
       if (r.ok && r.data.engine !== "rules") {
@@ -96,9 +98,10 @@ export function DriftRun({ quick, pace, running, setRunning, onDone }: { quick: 
         setLog((l) => [...l, { id: c.id, ok: false, text: why }]);
       }
       results.push(res);
-      if (pace && i < list.length - 1) await new Promise((ok) => setTimeout(ok, 4000));
+      if (pace && i < list.length - 1) await pause(PACE_MS, ctrl.signal);
     }
     setRunning(false);
+    setWaiting("");
     if (ctrl.signal.aborted) return void toast.info("Benchmark stopped", { description: "Nothing was saved from the stopped run." });
     const summary = summariseDrift({ ...ds, cases: list }, results, "ai", model);
     saveDriftRun(summary);
@@ -120,6 +123,7 @@ export function DriftRun({ quick, pace, running, setRunning, onDone }: { quick: 
             <span>{running ? <span className="inline-flex items-center gap-1.5"><Loader2 className="size-3.5 animate-spin" /> Checking {Math.min(log.length + 1, list.length)} of {list.length}…</span> : `Done: ${log.length} of ${list.length}`}</span>
             <span>{log.filter((x) => !x.ok).length} failed</span>
           </div>
+          {waiting ? <p role="status" className="mt-1.5 text-[12.5px] text-unclear-ink">{waiting}</p> : null}
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-cream-2" role="progressbar" aria-label="Scope Drift benchmark progress" aria-valuemin={0} aria-valuemax={list.length} aria-valuenow={log.length}>
             <div className="h-full rounded-full bg-terracotta transition-[width]" style={{ width: `${(log.length / list.length) * 100}%` }} />
           </div>

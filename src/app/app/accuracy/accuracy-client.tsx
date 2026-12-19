@@ -1,4 +1,5 @@
 "use client";
+import { PACE_MS, pause, withRetry } from "@/lib/eval-retry";
 import * as Tabs from "@radix-ui/react-tabs";
 import { Bot, CheckCircle2, Cpu, Download, FlaskConical, Loader2, Play, Quote, RotateCcw, Square, XCircle } from "lucide-react";
 import { useRef, useState } from "react";
@@ -124,6 +125,7 @@ function RunTab({ onDone }: { onDone: () => void }) {
   const ai = useAiStatus();
   const [quick, setQuick] = useState(false);
   const [pace, setPace] = useState(true);
+  const [waiting, setWaiting] = useState("");
   const [running, setRunning] = useState(false);
   const [set, setSet] = useState<"requests" | "drift">("requests");
   const [log, setLog] = useState<Array<{ id: string; ok: boolean; text: string }>>([]);
@@ -141,7 +143,7 @@ function RunTab({ onDone }: { onDone: () => void }) {
     let model = "gemini";
     for (const [i, req] of list.entries()) {
       if (ctrl.signal.aborted) break;
-      const r = await runAnalysis({ text: req.text, projectType: req.projectType, maskEnabled: true }, () => {}, ctrl.signal);
+      const r = await withRetry(() => runAnalysis({ text: req.text, projectType: req.projectType, maskEnabled: true }, () => {}, ctrl.signal), ctrl.signal, (sec, n) => setWaiting(sec ? `Gemini or the server is busy: waiting ${sec} s, then trying ${req.id} again (try ${n + 1} of 4)` : ""), pace ? undefined : []);
       if (ctrl.signal.aborted) break;
       let res: RequestResult;
       if (r.ok && r.data.engine !== "rules") {
@@ -155,9 +157,10 @@ function RunTab({ onDone }: { onDone: () => void }) {
         setLog((l) => [...l, { id: req.id, ok: false, text: why }]);
       }
       results.push(res);
-      if (pace && i < list.length - 1) await new Promise((ok) => setTimeout(ok, 4000));
+      if (pace && i < list.length - 1) await pause(PACE_MS, ctrl.signal);
     }
     setRunning(false);
+    setWaiting("");
     if (ctrl.signal.aborted) return void toast.info("Benchmark stopped", { description: "Nothing was saved from the stopped run." });
     const summary = summarise({ ...ds, requests: list }, results, "ai", model);
     saveRun(summary);
@@ -174,7 +177,7 @@ function RunTab({ onDone }: { onDone: () => void }) {
       <div className="mt-4 flex flex-wrap gap-4 text-[13.5px]">
         <label className="flex items-center gap-2"><input type="radio" checked={!quick} onChange={() => setQuick(false)} disabled={running} /> All {set === "requests" ? `${ds.requests.length} requests` : `${BASE_DRIFT.cases.length} messages`}</label>
         <label className="flex items-center gap-2"><input type="radio" checked={quick} onChange={() => setQuick(true)} disabled={running} /> Quick check (first 5)</label>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={pace} onChange={(e) => setPace(e.target.checked)} disabled={running} /> Pace requests 4 s apart (free tier)</label>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={pace} onChange={(e) => setPace(e.target.checked)} disabled={running} /> Pace requests 6 s apart and retry busy ones (recommended)</label>
       </div>
       {set === "drift" ? (
         <div className="mt-4">{aiOff ? null : <DriftRun quick={quick} pace={pace} running={running} setRunning={setRunning} onDone={onDone} />}</div>
@@ -193,6 +196,7 @@ function RunTab({ onDone }: { onDone: () => void }) {
             <span>{running ? <span className="inline-flex items-center gap-1.5"><Loader2 className="size-3.5 animate-spin" /> Analysing {Math.min(log.length + 1, list.length)} of {list.length}…</span> : `Done: ${log.length} of ${list.length}`}</span>
             <span>{log.filter((x) => !x.ok).length} failed</span>
           </div>
+          {waiting ? <p role="status" className="mt-1.5 text-[12.5px] text-unclear-ink">{waiting}</p> : null}
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-cream-2" role="progressbar" aria-label="Benchmark progress" aria-valuemin={0} aria-valuemax={list.length} aria-valuenow={log.length}>
             <div className="h-full rounded-full bg-terracotta transition-[width]" style={{ width: `${(log.length / list.length) * 100}%` }} />
           </div>
