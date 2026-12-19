@@ -51,8 +51,8 @@ export default function LandingPage() {
           </div>
           <div className="flex items-center gap-2">
             <Link href="/auth/sign-in" className="hidden px-2 text-[13.5px] text-white/70 hover:text-white sm:inline">Sign in</Link>
-            <Button asChild variant="ghost-dark" size="sm" className="hidden md:inline-flex"><Link href="/app">Your Studio</Link></Button>
-            <Button asChild variant="accent" size="sm"><Link href="/app/new">Get started</Link></Button>
+            <Button asChild variant="ghost-dark" size="sm" className="hidden md:inline-flex"><Link href="/auth/sign-in?next=/app">Your Studio</Link></Button>
+            <Button asChild variant="accent" size="sm"><Link href="/auth/sign-in?next=/app/new">Get started</Link></Button>
           </div>
         </nav>
       </header>
@@ -74,7 +74,7 @@ export default function LandingPage() {
                 Turn vague client requests into clear, evidence-backed project scopes. Discover what&apos;s missing, eliminate ambiguity and move forward with confidence.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Button asChild variant="accent" size="lg" className="h-12 px-6 text-[14px] uppercase tracking-[0.08em]"><Link href="/app">Enter the Clarity World <ArrowRight /></Link></Button>
+                <Button asChild variant="accent" size="lg" className="h-12 px-6 text-[14px] uppercase tracking-[0.08em]"><Link href="/auth/sign-in?next=/app">Enter the Clarity World <ArrowRight /></Link></Button>
                 <Button asChild variant="ghost-dark" size="lg" className="h-12 border border-white/15 px-6 text-[14px] uppercase tracking-[0.08em]"><a href="#how">Explore how it works</a></Button>
               </div>
               <div className="mt-9 flex items-center gap-3 border-t border-white/10 pt-6">
@@ -335,8 +335,8 @@ export default function LandingPage() {
                 <h2 className="t-h2 mx-auto max-w-3xl text-white">Clarity before commitment.</h2>
                 <p className="t-lede mx-auto mt-4 max-w-xl text-white/60">Paste your next client request and see what&apos;s confirmed, what&apos;s vague and what&apos;s missing.</p>
                 <div className="mt-9 flex flex-wrap justify-center gap-3">
-                  <Button asChild variant="accent" size="lg" className="h-12 px-6 uppercase tracking-[0.08em]"><Link href="/app">Enter the Clarity World <ArrowRight /></Link></Button>
-                  <Button asChild variant="ghost-dark" size="lg" className="h-12 border border-white/15 px-6"><Link href="/app/new">Analyse a request</Link></Button>
+                  <Button asChild variant="accent" size="lg" className="h-12 px-6 uppercase tracking-[0.08em]"><Link href="/auth/sign-in?next=/app">Enter the Clarity World <ArrowRight /></Link></Button>
+                  <Button asChild variant="ghost-dark" size="lg" className="h-12 border border-white/15 px-6"><Link href="/auth/sign-in?next=/app/new">Analyse a request</Link></Button>
                 </div>
               </div>
             </div>
@@ -348,7 +348,7 @@ export default function LandingPage() {
         <div className="container-app flex flex-col gap-4 py-8 text-[13px] text-muted md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3"><Logo /><span>Clarity before commitment.</span></div>
           <div className="flex flex-wrap gap-5">
-            <Link href="/app" className="hover:text-ink">Your Studio</Link>
+            <Link href="/auth/sign-in?next=/app" className="hover:text-ink">Your Studio</Link>
             <Link href="/app/roadmap" className="hover:text-ink">Roadmap</Link>
             <Link href="/app/settings" className="hover:text-ink">Data &amp; privacy</Link>
             <span>Built by Team MINDSMESH</span>
