@@ -262,15 +262,15 @@ The contract between the two is `src/lib/schemas.ts` plus the API shapes above.
 
 BriefReady is measured on two fixed, labelled test sets:
 
-- **Client requests** (`src/data/eval-requests.json`): 41 requests (websites, stores, apps, logos and other work), 14 in Hinglish. For each, all 13 checklist decisions are labelled Confirmed, Unclear or Missing, plus the vague phrases to ask about. Requests 1–31 were reviewed by the team in Round 2; `hin-01`–`hin-10` were added in Round 3 as drafts.
-- **Scope Drift follow-ups** (`src/data/eval-drift.json`): 24 later client messages, each with an agreed scope; every point is labelled new work, change, answer, already agreed or unclear, with the scope item it refers to. Added in Round 3 as drafts.
+- **Client requests** (`src/data/eval-requests.json`): 41 requests (websites, stores, apps, logos and other work), 14 in Hinglish. For each, all 13 checklist decisions are labelled Confirmed, Unclear or Missing, plus the vague phrases to ask about. Requests 1–31 were reviewed by the team in Round 2; `hin-01`–`hin-10` were added in Round 3 and reviewed by the team (Loveyansh Singh, Hiya Saini).
+- **Scope Drift follow-ups** (`src/data/eval-drift.json`): 24 later client messages, each with an agreed scope; every point is labelled new work, change, answer, already agreed or unclear, with the scope item it refers to. Added in Round 3; every label reviewed by the team (Loveyansh Singh, Hiya Saini).
 
-Draft labels are shown as DRAFT on the Accuracy page until the team reviews them.
+All labels in both files have been reviewed by the team. Labels edited in the browser and not yet reviewed are shown as DRAFT on the Accuracy page.
 
 Everything can be done in the app (sidebar → Settings → **Accuracy**):
 
 1. **Test set** tab: open each request, check or change its 13 labels and vague phrases, tick *Checked*, and enter the reviewers' names. Edits are kept in your browser. **Export reviewed labels** downloads the merged file; put it at `src/data/eval-requests.json` and commit it so everyone (and the command line) uses the same labels.
-2. **Run benchmark** tab: runs every request through the real `/api/analyze` pipeline (Gemini, validation, Quote Guard) from your browser, with progress and a Stop button. "Pace requests 4 s apart" keeps the free tier happy. A request that fails, or that only got a rule-based draft because Gemini was down, is counted as **failed**, never as an AI result. A stopped run saves nothing.
+2. **Run benchmark** tab: runs every request through the real `/api/analyze` pipeline (Gemini, validation, Quote Guard) from your browser, with progress and a Stop button. "Pace requests 6 s apart and retry busy ones" (on by default) keeps a run under the server's limit of 12 AI calls a minute; a request that is rate-limited, times out or gets only a rule-based draft is tried again after 30, 60 and 60 seconds. A request that still fails after that is counted as **failed**, never as an AI result. A stopped run saves nothing.
 3. **Results** tab: open points caught, exact agreement, precision and recall per status, false alarms, vague phrases, Hinglish agreement and quotes, for Gemini (latest browser run) and the built-in rules. **Export this browser's results** downloads `eval-ai.json`; commit it to `src/data/eval-ai.json` so the deployed page shows it to everyone.
 
 The same benchmark also runs from the terminal:
@@ -338,6 +338,6 @@ Coverage includes:
 - The PDF uses standard fonts. Characters outside Western European text are replaced (for example ₹ becomes "Rs."); use Print for other scripts.
 - Analysis quality depends on the Gemini model. The three sample requests are inputs only: results are produced live and may differ from the expected distinctions listed in `src/lib/samples.ts`.
 - OCR reads English (Latin script) only, up to 10 pages, and is a best effort on blurred or handwritten scans; the user is asked to check the text before analysis. Hindi-script scans are not read yet.
-- The Hinglish rules and the 10 newest Hinglish test requests were written by the same team, so the Hinglish “after” figure is an upper bound until the labels are reviewed and more real messages are added.
-- The Scope Drift test set is drafted, not collected from real clients. Its labels need the team's review before the numbers are final.
+- The Hinglish rules and the 10 newest Hinglish test requests were written by the same team, and the labels were reviewed by that team, so the Hinglish “after” figure is an upper bound until more real client messages are added.
+- The Scope Drift test set was written by the team, not collected from real clients; its labels are reviewed. Real client follow-ups would make the numbers stronger.
 - Features on the Roadmap page (name masking, client answer link, imports, team workspaces, more project types) are not implemented.

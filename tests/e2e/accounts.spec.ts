@@ -131,3 +131,34 @@ test("demo account: shown on sign-in, one click signs in, and its password canno
   await page.getByRole("button", { name: "Save new password" }).click();
   await expect(page.getByText("The demo account's password can't be changed")).toBeVisible();
 });
+
+test("landing buttons open the sign-in page first, which then leads to the page that was asked for", async ({ page }) => {
+  const email = `landing-${Date.now()}@example.com`;
+  await signUp(page, email);
+  await signOut(page);
+  await page.goto("/");
+  for (const name of [/Enter the Clarity World/i, /Analyse a request/i, /Get started/i, /Your Studio/i]) {
+    const link = page.getByRole("link", { name }).first();
+    expect(await link.getAttribute("href")).toMatch(/^\/auth\/sign-in\?next=\/app/);
+  }
+  await page.getByRole("link", { name: /Analyse a request/i }).first().click();
+  await page.waitForURL(/\/auth\/sign-in/);
+  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+  await page.getByLabel("Email", { exact: true }).fill(email);
+  await page.getByLabel("Password", { exact: true }).fill("password123");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.waitForURL(/\/app\/new$/);
+  await expect(page.getByRole("button", { name: new RegExp(`^Account: ${email}`) })).toBeVisible();
+
+  // already signed in: the sign-in page says so instead of skipping ahead
+  await page.goto("/");
+  await page.getByRole("link", { name: /Enter the Clarity World/i }).first().click();
+  const here = page.getByRole("region", { name: "Already signed in" });
+  await expect(here).toContainText(email);
+  await here.getByRole("button", { name: "Continue to Your Studio" }).click();
+  await page.waitForURL(/\/app$/);
+
+  await page.goto("/auth/sign-in?next=/app");
+  await page.getByRole("button", { name: "Use a different account" }).click();
+  await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
+});

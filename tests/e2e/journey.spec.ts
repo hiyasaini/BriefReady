@@ -4,6 +4,9 @@ test("complete journey: analyse → verify → vague terms → X-Ray → questio
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Every great project begins with/ })).toBeVisible();
   await page.getByRole("link", { name: /Enter the Clarity World/i }).first().click();
+  // every way into the app from the landing page goes through the sign-in page first
+  await page.waitForURL(/\/auth\/sign-in\?next=%2Fapp$|\/auth\/sign-in\?next=\/app$/);
+  await page.getByRole("link", { name: "Continue on this computer" }).click();
 
   // Your Studio: the new-analysis box is the focal point; it validates, then hands the text to the analyzer
   await expect(page.getByRole("heading", { name: /What are we making clear today\?/ })).toBeVisible();

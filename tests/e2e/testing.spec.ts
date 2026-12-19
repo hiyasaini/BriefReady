@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test";
 test("accuracy: review a label, run the quick benchmark with Gemini, see results", async ({ page }) => {
   await page.goto("/app/accuracy");
   await expect(page.getByRole("heading", { name: "Accuracy", level: 1 })).toBeVisible();
-  await expect(page.getByText("Some labels are not reviewed yet")).toBeVisible();
+  // every shipped label is reviewed by the team, so no "not reviewed" warning
+  await expect(page.getByText("Some labels are not reviewed yet")).toHaveCount(0);
 
   await page.getByRole("tab", { name: "Test set" }).click();
   await page.getByLabel("Reviewed by").fill("Test Reviewer");
