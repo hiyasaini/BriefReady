@@ -55,8 +55,13 @@ export function rateLimited(req: Request): boolean {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
   const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  // only calls that are let through count, so a client that waits after a refusal gets in again
+  if (recent.length >= LIMIT) {
+    hits.set(ip, recent);
+    return true;
+  }
   recent.push(now);
   hits.set(ip, recent);
   if (hits.size > 5000) hits.clear();
-  return recent.length > LIMIT;
+  return false;
 }
