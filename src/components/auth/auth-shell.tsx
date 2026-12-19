@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, Check, EyeOff, HardDrive, Lock, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/app/logo";
 import { LensArt } from "@/components/auth/lens-art";
@@ -130,6 +130,12 @@ function SetupMissing() {
 }
 
 function DemoCard() {
+  // keep where the visitor was heading (for example "Analyse a request" → /app/new)
+  const [next, setNext] = useState("/app");
+  useEffect(() => {
+    const n = new URLSearchParams(location.search).get("next");
+    if (n?.startsWith("/app")) setNext(n);
+  }, []);
   return (
     <div>
       <div className="flex items-start gap-3 rounded-xl border border-unclear/30 bg-unclear-bg/60 p-4">
@@ -144,7 +150,7 @@ function DemoCard() {
           <li key={t} className="flex items-center gap-2.5"><span className="grid size-5 place-items-center rounded-full bg-confirmed-bg text-confirmed-ink"><Check className="size-3" /></span>{t}</li>
         ))}
       </ul>
-      <Link href="/app" className="group mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-terracotta px-4 text-[14.5px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(169,79,72,0.8)] transition-all hover:-translate-y-0.5 hover:bg-terracotta-2">
+      <Link href={next} className="group mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-terracotta px-4 text-[14.5px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(169,79,72,0.8)] transition-all hover:-translate-y-0.5 hover:bg-terracotta-2">
         Continue on this computer <ArrowLeft className="size-4 rotate-180 transition-transform group-hover:translate-x-0.5" />
       </Link>
       <details className="group/d mt-5 rounded-lg border border-line bg-paper/70 px-4 py-3 text-[12.5px] text-muted open:bg-paper">
